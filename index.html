@@ -286,16 +286,10 @@ function dibujarPaso1() {
       <div class="cant"><button data-id="${p.id}" data-d="-1" aria-label="Quitar">−</button><span class="num" id="n${p.id}">${st.cant[p.id] || 0}</span><button class="mas" data-id="${p.id}" data-d="1" aria-label="Sumar">+</button></div></div>`).join("")}
   </div>`}
   <div class="card sm" id="falta1" style="margin-top:12px;border-color:var(--pri);background:#F6EDE6" hidden></div>
-  ${c.amigo ? (st.codigo ? `<div class="mut sm" style="margin-top:12px;text-align:center">✓ Código aplicado · <a href="#" id="quitarcod" style="color:var(--pri-t)">Quitar código</a></div>`
-    : `<details class="sm" style="margin-top:12px"><summary class="mut" style="cursor:pointer;padding:8px 0">¿Tienes un código?</summary>
-      <div class="fila" style="gap:8px"><input id="codigo" autocomplete="off" placeholder="Escribe tu código" style="flex:1"><button class="btn out" id="aplicar" style="width:auto;margin:0;padding:0 16px">Aplicar</button></div></details>`) : ""}
   ${c.whatsapp ? `<a class="btn out" style="margin-top:12px" target="_blank" rel="noopener" href="https://wa.me/${waNum(c.whatsapp)}?text=${encodeURIComponent("Hola! Tengo una consulta sobre los alfajores.")}">💬 ¿Tienes alguna duda? Escríbenos</a>` : ""}`;
   document.querySelectorAll(".cant button[data-id]").forEach((b) => b.onclick = () => { const id = Number(b.dataset.id) || b.dataset.id; st.cant[id] = Math.max(piso(id), Math.min(100, (st.cant[id] || 0) + Number(b.dataset.d))); $("#n" + id).textContent = st.cant[id]; barra(); });
   if (vista === "cajas") dibujarCajas();
   document.querySelectorAll(".seg button").forEach((b) => b.onclick = () => { st.vista = b.dataset.v; dibujarPaso1(); barra(); });
-  const ap = $("#aplicar"); if (ap) ap.onclick = () => aplicarCodigo();
-  const ci = $("#codigo"); if (ci) ci.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); aplicarCodigo(); } };
-  const qc = $("#quitarcod"); if (qc) qc.onclick = async (e) => { e.preventDefault(); await recargarPrecios(); st.codigo = ""; dibujarPaso1(); barra(); avisar("Quitamos el código"); };
 }
 async function recargarPrecios() {   // vuelve a los precios normales del catálogo
   try { const c = await (await fetch(window.API_URL)).json(); if (c.ok) { const pr = {}; c.productos.forEach((p) => pr[p.id] = p);
@@ -313,6 +307,20 @@ async function aplicarCodigo(dado, silencioso) {
     st.cat.productos.forEach((p) => { const n = pr[p.id]; if (n) { p.precio = n.precio; if (n.antes) p.antes = n.antes; else delete p.antes; } });
     st.codigo = codigo; if (st.paso === 1) dibujarPaso1(); barra(); if (!silencioso) avisar("✓ Código aplicado");
   } catch (e) { if (!silencioso) avisar("Sin conexión. Intenta de nuevo."); }
+}
+
+// Código en el pago: el pedido ya está anotado, así que se valida el código y se actualiza el mismo pedido con el precio especial.
+async function codigoEnPago() {
+  const ap = $("#aplicar"); if (ap) { ap.disabled = true; ap.textContent = "Aplicando…"; }
+  await aplicarCodigo();
+  if (!st.codigo) { if (ap) { ap.disabled = false; ap.textContent = "Aplicar"; } return; }
+  if (totales()[1] <= 0 && st.ped) cargarDesdePedido(st.ped);
+  st.editando = true; st.ofertaVista = true;
+  await enviar();
+  if (st.paso === 3 && !st.editando) avisar("✓ Código aplicado: tu total se actualizó");
+  else if (st.editando && !$("#oferta") && !$("#pregunta")) {   // no se pudo actualizar: se deja el pedido como estaba
+    await recargarPrecios(); st.codigo = ""; st.editando = false; dibujarPaso3(st.ped, st.pago || {});
+  }
 }
 
 // Días de entrega que alcanzan para este pedido (el tope por día no se muestra: si no alcanza, el día no aparece).
@@ -613,6 +621,9 @@ function dibujarPaso3(ped, pago) {
     ${ped.fecha_entrega ? `<div class="fila sm"><span>📅 Entrega</span><span><b>${fechaLarga(ped.fecha_entrega)}</b></span></div>` : ""}
     ${desp ? `<div class="fila sm"><span>🚗 Envío a ${esc(sinOtra(comuna))}</span><span>${envio ? peso(envio) : "sin costo"}</span></div>` : coordinar ? `<div class="fila sm"><span>${lugarPedido(ped)}</span><span>sin costo</span></div>` : ""}
     <hr><div class="fila"><span style="font-weight:600;font-size:16px">Total a pagar</span><span style="font-weight:700;font-size:20px">${peso(ped.total)}</span></div></div>
+  ${c.amigo && !enProceso && !st.compOk ? (st.codigo ? `<div class="mut sm" style="margin-top:12px;text-align:center">✓ Código aplicado</div>`
+    : `<details class="sm" style="margin-top:12px"><summary class="mut" style="cursor:pointer;padding:8px 0">¿Tienes un código?</summary>
+      <div class="fila" style="gap:8px"><input id="codigo" autocomplete="off" placeholder="Escribe tu código" style="flex:1"><button class="btn out" id="aplicar" style="width:auto;margin:0;padding:0 16px">Aplicar</button></div></details>`) : ""}
   ${c.mp && !st.avisoMp ? `<div class="card" style="margin-top:12px"><h2 class="tit">Medio de pago</h2>
     <label class="opc ${elegido === "mp" ? "sel" : ""}" id="m_mp"><input type="radio" name="medio" value="mp" ${elegido === "mp" ? "checked" : ""}>
       <div style="flex:1"><div class="fila"><b style="font-weight:600">Mercado Pago</b>${LOGO_MP("height:22px")}</div>
@@ -629,6 +640,8 @@ function dibujarPaso3(ped, pago) {
   ${c.whatsapp ? `<a class="btn out" style="margin-top:12px" target="_blank" rel="noopener" href="https://wa.me/${waNum(c.whatsapp)}?text=${encodeURIComponent("Hola! Tengo una consulta sobre mi pedido de " + frase(ped.lineas) + ".")}">💬 Tengo una consulta</a>` : ""}
   <p class="mut sm" style="text-align:center">${st.compOk ? "Puedes cerrar esta página." : "Si necesitas cerrar esta página, en tu correo tienes el botón para volver a pagar."} ¡Gracias por apoyar a Alfajores Vicencio! 🤎</p>`;
   document.querySelectorAll('input[name="medio"]').forEach((r) => r.onchange = () => { st.medio = r.value; dibujarPaso3(ped, pago); });
+  const ap = $("#aplicar"); if (ap) ap.onclick = () => codigoEnPago();
+  const ci = $("#codigo"); if (ci) ci.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); codigoEnPago(); } };
   // Paso 2: el cliente adjunta la captura o foto de su comprobante (se reduce en el teléfono y se guarda en la nube hasta que el ERP la baja).
   const wa = c.whatsapp
     ? `<a class="btn out" id="wacomp" style="margin-top:10px;height:auto;min-height:46px;padding:10px 14px;text-align:center;line-height:1.25" target="_blank" rel="noopener" href="${enlaceWa(texto)}">💬 Prefiero enviarlo por WhatsApp</a>`
