@@ -318,9 +318,13 @@ async function codigoEnPago() {
   st.editando = true; st.ofertaVista = true;
   await enviar();
   if (st.paso === 3 && !st.editando) avisar("✓ Código aplicado: tu total se actualizó");
-  else if (st.editando && !$("#oferta") && !$("#pregunta")) {   // no se pudo actualizar: se deja el pedido como estaba
-    await recargarPrecios(); st.codigo = ""; st.editando = false; dibujarPaso3(st.ped, st.pago || {});
-  }
+  else if (st.editando && !$("#oferta") && !$("#pregunta")) deshacerCodigo();   // no se pudo actualizar: se deja el pedido como estaba
+}
+// El código no se usó (no completó el mínimo o eligió seguir sin él): precios normales y el mismo pedido de antes.
+async function deshacerCodigo() {
+  await recargarPrecios(); st.codigo = ""; st.editando = false;
+  if (st.ped) { st.cant = {}; st.cajas = []; cargarDesdePedido(st.ped); }
+  if (st.paso === 3) { dibujarPaso3(st.ped, st.pago || {}); barra(); avisar("Seguimos con tu pedido sin código"); }
 }
 
 // Días de entrega que alcanzan para este pedido (el tope por día no se muestra: si no alcanza, el día no aparece).
@@ -874,8 +878,12 @@ async function enviar() {
     if (esOtra() && !st.entrega) { avisar("Elige retiro gratis en Las Condes o envío a domicilio."); return; }
     if (esOtra() && st.codigo && totales()[0] < minimoPedido()) {   // con código en otra comuna: punto a coordinar, con mínimo
       const falta = minimoPedido() - totales()[0];
-      if (negroId() || blancoId()) ofrecerAgregar({ icono: "📍", titulo: `Te faltan ${peso(falta)} para el pedido mínimo`, texto: `Para juntarnos en un punto, el pedido mínimo es ${peso(minimoPedido())}. Agrega {n} y seguimos.`,
-        falta, listo: "¡Listo! Ya llegas al mínimo 🎉", salidas: [["🛒 Ir al carrito para elegir", "out", () => irA(1), "minCarro"]] });
+      const enPago = st.paso === 3;   // el código se puso en el Pago: si no completa el mínimo, el pedido sigue sin código
+      if (negroId() || blancoId()) ofrecerAgregar({ icono: "📍", titulo: `Te faltan ${peso(falta)} para el pedido mínimo`,
+        texto: enPago ? `Tu código vale desde un pedido de ${peso(minimoPedido())}. Agrega {n} y lo aplicamos.` : `Para juntarnos en un punto, el pedido mínimo es ${peso(minimoPedido())}. Agrega {n} y seguimos.`,
+        falta, listo: "¡Listo! Ya llegas al mínimo 🎉", alCerrar: enPago ? deshacerCodigo : undefined,
+        salidas: enPago ? [["🛒 Ir al carrito para elegir", "out", () => irA(1), "minCarro"], ["Seguir sin código", "sec", deshacerCodigo, "minSin"]]
+                        : [["🛒 Ir al carrito para elegir", "out", () => irA(1), "minCarro"]] });
       else avisar(`El pedido mínimo es ${peso(minimoPedido())}.`);
       return;
     }
