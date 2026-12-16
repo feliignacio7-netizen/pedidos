@@ -226,7 +226,8 @@ function dibujarCajas() {
       <div class="fila" style="margin-top:6px"><div style="font-weight:500">⚫ Negro</div><div class="cant"><button data-s="neg" data-d="-1" aria-label="Quitar negro">−</button><span class="num">${a.neg}</span><button class="mas" data-s="neg" data-d="1" aria-label="Sumar negro">+</button></div></div>
       <div class="fila"><div style="font-weight:500">⚪ Blanco</div><div class="cant"><button data-s="bla" data-d="-1" aria-label="Quitar blanco">−</button><span class="num">${a.bla}</span><button class="mas" data-s="bla" data-d="1" aria-label="Sumar blanco">+</button></div></div>
       <div class="mut sm" style="margin:6px 0">${falta > 0 ? `Elige ${falta} más para completar la caja` : falta < 0 ? "Te pasaste: quita " + (-falta) : "¡Caja completa! 🎁"}</div>
-      <button class="btn cp" id="addcaja" ${falta !== 0 ? "disabled" : ""}>Agregar caja · ${peso(c.precio)}</button>`;
+      ${falta === 0 ? `<div class="fila" style="margin:6px 0"><div style="font-weight:500">Cantidad de cajas iguales</div><div class="cant"><button data-v="-1" aria-label="Menos cajas">−</button><span class="num">${a.veces || 1}</span><button class="mas" data-v="1" aria-label="Más cajas">+</button></div></div>` : ""}
+      <button class="btn cp" id="addcaja" ${falta !== 0 ? "disabled" : ""}>Agregar ${(a.veces || 1) > 1 ? (a.veces || 1) + " cajas" : "caja"} · ${peso(c.precio * (a.veces || 1))}</button>`;
   }
   const lista = st.cajas.map((k, i) => `<div class="cajita"><div class="sm">🎁 Caja de ${k.tam} · ${peso((cj.find((p) => p.id === k.cajaId) || {}).precio || 0)}: ${k.neg ? k.neg + " negro" + (k.neg > 1 ? "s" : "") : ""}${k.neg && k.bla ? " y " : ""}${k.bla ? k.bla + " blanco" + (k.bla > 1 ? "s" : "") : ""}</div><button class="q" data-q="${i}">Quitar</button></div>`).join("");
   el.innerHTML = `<h2 class="tit">🎄 Caja de Navidad personalizable</h2><div class="mut sm">Elige el tamaño y tus sabores. Va con cinta y etiqueta navideña para escribir a quién va dirigida.</div>${tams}${cuerpo}`;
@@ -234,11 +235,12 @@ function dibujarCajas() {
   el.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => { const t = st.arma.tam, a = b.dataset.a;
     st.arma.neg = a === "neg" ? t : a === "bla" ? 0 : Math.ceil(t / 2); st.arma.bla = t - st.arma.neg; dibujarCajas(); barra(); });
   el.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => { const k = b.dataset.s, n = st.arma.neg + st.arma.bla + Number(b.dataset.d); if (Number(b.dataset.d) > 0 && n > st.arma.tam) return; st.arma[k] = Math.max(0, st.arma[k] + Number(b.dataset.d)); dibujarCajas(); barra(); });
+  el.querySelectorAll("[data-v]").forEach((b) => b.onclick = () => { st.arma.veces = Math.min(10, Math.max(1, (st.arma.veces || 1) + Number(b.dataset.v))); dibujarCajas(); barra(); });
   const ad = $("#addcaja"); if (ad) ad.onclick = () => {
-    const c = cj.find((p) => p.navidad === st.arma.tam);
-    st.cajas.push({ tam: st.arma.tam, neg: st.arma.neg, bla: st.arma.bla, cajaId: c.id });
-    st.cant[c.id] = (st.cant[c.id] || 0) + 1;
-    st.arma = null; dibujarPaso1(); barra(); avisar("Caja agregada al carrito 🎁");
+    const c = cj.find((p) => p.navidad === st.arma.tam), n = st.arma.veces || 1;
+    for (let j = 0; j < n; j++) st.cajas.push({ tam: st.arma.tam, neg: st.arma.neg, bla: st.arma.bla, cajaId: c.id });
+    st.cant[c.id] = (st.cant[c.id] || 0) + n;
+    st.arma = null; dibujarPaso1(); barra(); avisar(n > 1 ? n + " cajas agregadas al carrito 🎁" : "Caja agregada al carrito 🎁");
   };
   el.querySelectorAll("[data-q]").forEach((b) => b.onclick = () => {
     const k = st.cajas.splice(Number(b.dataset.q), 1)[0];
@@ -708,6 +710,12 @@ function quitarCaja(i) {
   if (k) st.cant[k.cajaId] = Math.max(0, (st.cant[k.cajaId] || 0) - 1);
   dibujarPaso1(); barra();
 }
+function duplicarCaja(i) {
+  const k = st.cajas[i]; if (!k) return;
+  st.cajas.splice(i + 1, 0, { ...k });
+  st.cant[k.cajaId] = (st.cant[k.cajaId] || 0) + 1;
+  dibujarPaso1(); barra(); avisar("Caja duplicada 🎁");
+}
 function dibujarCarrito() {
   const el = $("#carrito"); if (!el) return;
   const sueltos = alfajores().filter((p) => (st.cant[p.id] || 0) > 0);
@@ -717,10 +725,11 @@ function dibujarCarrito() {
   el.innerHTML = `<div class="fila" style="margin-bottom:4px"><h2 class="tit" style="margin:0">🛒 Tu pedido</h2><b>${peso(totales()[0])}</b></div>` +
     `<div style="text-align:right;margin:-4px 0 4px"><a href="#" id="vaciar" class="xs" style="color:var(--mut)">Vaciar pedido</a></div>` +
     st.cajas.map((k, i) => `<div class="cl"><div style="min-width:0"><div style="font-weight:500">🎁 Caja de ${k.tam}</div><div class="mut sm">${sabTxt(k)} · ${peso(precioCaja(k.cajaId))}</div></div>
-      <button class="q" data-qc="${i}">Quitar</button></div>`).join("") +
+      <div style="display:flex;align-items:center;flex-shrink:0"><button class="q" data-dc="${i}">Duplicar</button><button class="q" data-qc="${i}">Quitar</button></div></div>`).join("") +
     sueltos.map((p) => `<div class="cl"><div style="min-width:0"><div style="font-weight:500">${/negro/i.test(p.nombre) ? "⚫ Negros" : /blanco/i.test(p.nombre) ? "⚪ Blancos" : esc(sabor(p.nombre))} a granel</div><div class="mut sm">${st.cant[p.id]} × ${peso(p.precio)} = ${peso(st.cant[p.id] * p.precio)}</div></div>
       <button class="q" data-qg="${p.id}">Quitar</button></div>`).join("");
   el.querySelectorAll("[data-qc]").forEach((b) => b.onclick = () => quitarCaja(Number(b.dataset.qc)));
+  el.querySelectorAll("[data-dc]").forEach((b) => b.onclick = () => duplicarCaja(Number(b.dataset.dc)));
   const vz = $("#vaciar"); if (vz) vz.onclick = (e) => { e.preventDefault();
     preguntar("¿Vaciar tu pedido?", "Se quitan todas las cajas y alfajores.", [["Sí, vaciar", "g", () => { st.cant = {}; st.cajas = []; st.arma = null; st.fecha = ""; dibujarPaso1(); barra(); }], ["No", "sec", () => {}]]); };
   el.querySelectorAll("[data-qg]").forEach((b) => b.onclick = () => {   // las cantidades se cambian con + y − de "Alfajores a granel"; aquí solo se quita
