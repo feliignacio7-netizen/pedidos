@@ -136,10 +136,10 @@ function crearPedido(d) {
     if (unidades <= 0) return json({ ok: false, error: "Elige al menos 1 alfajor." });
     const sueltos = lineas.filter(l => !(catalogo[l.producto_id] || {}).navidad).reduce((a, l) => a + l.cantidad, 0);
     // Entrega: en las comunas de reparto, envío a domicilio. En otras comunas: retiro gratis en un punto a coordinar
-    // en Las Condes, o envío con pedido mínimo y tarifa fija. Con código, fuera de la zona: punto a coordinar entre ambos.
+    // en Las Condes, o envío con pedido mínimo y tarifa fija. Con código: el envío se cobra igual que a todos, pero
+    // siempre puede elegir retiro o punto de encuentro a coordinar, gratis, en cualquier comuna.
     const R = c.despacho || {}, otraComuna = !!R.activo && d.otra_comuna === true;
-    let entrega = R.activo ? (d.entrega === "despacho" ? "despacho" : "retiro") : "retiro";
-    if (otraComuna && amigo) entrega = "retiro";
+    const entrega = R.activo ? (d.entrega === "despacho" ? "despacho" : "retiro") : "retiro";
     // Retiro gratis en Las Condes: para otras comunas, o en tus comunas cuando el pedido no llega al mínimo de envío. Sin mínimo.
     let fechaEntrega = "";
     const conCajas = lineas.some(l => (catalogo[l.producto_id] || {}).navidad);
@@ -166,11 +166,10 @@ function crearPedido(d) {
     if (despacho && (!comuna || direccion.length < 5)) return json({ ok: false, error: "Escribe tu comuna y dirección para el despacho." });
     const minOtras = Number(R.minimo_otras == null ? 15000 : R.minimo_otras), costoOtras = Number(R.costo_otras == null ? 5000 : R.costo_otras);
     const minPedido = Number(R.minimo_pedido == null ? 5000 : R.minimo_pedido);
-    if (otraComuna && amigo && total < minPedido) return json({ ok: false, error: "Con el código, el pedido mínimo para juntarnos en un punto es " + pesos(minPedido) + "." });
     if (!otraComuna && despacho && total < minPedido) return json({ ok: false, error: "El pedido mínimo para envío a domicilio es " + pesos(minPedido) + "." });
     if (otraComuna && despacho && total < minOtras) return json({ ok: false, error: "Para envío a otras comunas el pedido mínimo es " + pesos(minOtras) + ". También puedes elegir retiro gratis." });
     const gratisOtras = Number(R.gratis_otras == null ? 20000 : R.gratis_otras);
-    const envio = !despacho ? 0 : otraComuna ? (gratisOtras && total >= gratisOtras ? 0 : costoOtras) : amigo ? 0 : calcularEnvio(c, total, entrega, comuna);   // código: gratis en la zona; otras comunas: tarifa fija
+    const envio = !despacho ? 0 : otraComuna ? (gratisOtras && total >= gratisOtras ? 0 : costoOtras) : calcularEnvio(c, total, entrega, comuna);   // con o sin código: misma tarifa; otras comunas: tarifa fija
     const creado = Utilities.formatDate(new Date(), "America/Santiago", "yyyy-MM-dd HH:mm");
     if (editar) {   // mismo pedido, mismo número: se reemplazan los datos y el ERP lo vuelve a leer para actualizarlo
       h.getRange(editar, 3, 1, 15).setValues([[nombre, "'" + tel, notaFinal, JSON.stringify(lineas), total + envio, "", entrega, comuna, direccion, envio, correo, "", "", "", fechaEntrega ? "'" + fechaEntrega : ""]]);
@@ -608,7 +607,7 @@ function cuerpoCorreo(f, I, tipo) {
   const dia = fechaBonita(f[I.fecha_entrega]);
   const otraC = /\(otra comuna\)/i.test(String(f[I.comuna]));
   const conCod = /Con código/.test(String(f[I.nota] || ""));
-  const entrega = !desp ? (otraC && conCod ? "📍 Entrega en un punto a coordinar entre ambos (por WhatsApp)" : "📍 Retiro gratis en un punto a coordinar en Las Condes (por WhatsApp)")
+  const entrega = !desp ? (conCod ? "📍 Retiro o punto de encuentro a coordinar (por WhatsApp)" : "📍 Retiro gratis en un punto a coordinar en Las Condes (por WhatsApp)")
     : `🚗 Despacho a ${escH(f[I.direccion])}, ${escH(String(f[I.comuna]).replace(/\s*\(otra comuna\)/i, ""))}`;
   if (tipo === "recordatorio" && (String(f[I.mp_pago] || "") || String(f[I.anulado] || "") || tieneComprobante(ref))) return "";
   const pagar = (tipo === "recibido" || tipo === "recordatorio") && !String(f[I.mp_pago] || "") ? `<p style="text-align:center;margin:24px 0"><a href="${PAGINA}/?pagar=${encodeURIComponent(ref)}" style="background:#BC7B69;color:#2A1A12;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600">Pagar mi pedido</a></p>` : "";
