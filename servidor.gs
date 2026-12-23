@@ -674,9 +674,12 @@ function verPedido(d) {
   if (!x || String(x.f[I.anulado] || "")) return json({ ok: false, error: "No encontramos este pedido. Si lo cambiaste, revisa el correo del pedido nuevo." });
   const c = leerCfg();
   const pagado = !!String(x.f[I.mp_pago] || ""), comprobante = tieneComprobante(ref), ped = filaAPedido(x.f, I);
-  // Reserva vencida: sin pago ni comprobante después de 3 horas (el ERP la pasa a "vencido" y libera el cupo)
+  // Vencido: sin pago ni comprobante después de 3 horas Y con la fecha de entrega ya pasada (o sin fecha). Igual que el ERP:
+  // mientras la entrega esté por delante, el pedido sigue vivo y el cliente puede pagar o mandar su comprobante.
+  const entregaPed = String(x.f[I.fecha_entrega] || "").replace(/^'/, "").substring(0, 10);
+  const porEntregar = /^\d{4}-\d{2}-\d{2}$/.test(entregaPed) && entregaPed >= hoySantiago();
   const limite = Utilities.formatDate(new Date(Date.now() - 3 * 3600e3), "America/Santiago", "yyyy-MM-dd HH:mm");
-  const vencido = !pagado && !comprobante && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(ped.creado) && ped.creado.substring(0, 16) < limite;
+  const vencido = !pagado && !comprobante && !porEntregar && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(ped.creado) && ped.creado.substring(0, 16) < limite;
   return json({ ok: true, pagado: pagado, comprobante: comprobante, vencido: vencido, pedido: ped, pago: c.pago || {} });
 }
 
