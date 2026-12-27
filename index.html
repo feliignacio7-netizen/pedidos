@@ -86,6 +86,10 @@ gmp-place-autocomplete{width:100%;color-scheme:light}
 .nav h2{margin:0}.tam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}@media (max-width:380px){.tam{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tam button{min-width:0;min-height:56px;line-height:1.15;padding:6px 4px;border-radius:12px;border:1.5px solid var(--bor2);background:var(--sup);color:var(--fg);font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation}
 .tam button.sel{background:var(--pri);border-color:var(--pri)}
+.tam.foto{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tam.foto button{padding:10px 8px 12px}.tam.foto button.sel{background:#F6EDE6;box-shadow:inset 0 0 0 1px var(--pri)}
+.tam.foto svg{display:block;width:100%;height:112px;margin-bottom:8px}
+.vista{margin:4px 0 6px}.vista svg{display:block;width:100%;height:auto;max-height:250px}
 .cajita{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--bor)}
 .cajita button.q{border:0;background:transparent;color:var(--pri-t);font:inherit;text-decoration:underline;cursor:pointer;padding:8px}
 </style>
@@ -222,15 +226,43 @@ function indicador() {
   return `<div class="ind">${h}</div>`;
 }
 
+// Dibujo de la caja abierta vista desde arriba, con los sabores elegidos: etiqueta terracota = negro, etiqueta blanca = blanco.
+const FORMA_CAJA = { 4: [2, 2], 6: [3, 2], 8: [4, 2], 9: [3, 3], 12: [4, 3] };
+const SIMBOLO = `<g transform="translate(-14.4 -14.6) scale(.24)" fill="none" stroke="#2A1A12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 L60 108 L108 20"/><circle cx="47" cy="44" r="13" fill="#2A1A12" stroke="none"/><circle cx="73" cy="44" r="13" fill="#F3EEE6" stroke-width="2"/></g>`;
+function alfajorSvg(x, y, tipo) {
+  if (!tipo) return `<circle cx="${x}" cy="${y}" r="29" fill="none" stroke="#A98E74" stroke-width="1.5" stroke-dasharray="4 5"/>`;
+  const neg = tipo === "neg";
+  const pliegues = [20, 65, 110, 155, 200, 245, 290, 335].map((g) => `<path d="M0 -23 Q3 -28 1 -32" transform="rotate(${g})"/>`).join("");
+  return `<g transform="translate(${x} ${y})"><circle cy="3" r="33" fill="#2A1A12" opacity=".22"/>
+    <path d="M0-33C9-34 15-30 22-25 29-19 33-10 33 0 34 9 30 16 25 22 18 30 9 33 0 33-9 34-17 30-23 25-30 18-33 9-33 0-34-9-30-17-25-22-18-30-9-33 0-33Z" fill="#FBF9F5" stroke="#DDD3C6" stroke-width=".8"/>
+    <g fill="none" stroke="#CFC3B3" stroke-width="1" stroke-linecap="round">${pliegues}</g>
+    <circle r="20.5" fill="${neg ? "#BC7B69" : "#FFFFFF"}" stroke="${neg ? "#A96A59" : "#BC7B69"}" stroke-width="1"/>
+    ${SIMBOLO}</g>`;
+}
+function cajaSvg(tam, neg, bla) {
+  const [c, f] = FORMA_CAJA[tam] || [Math.ceil(Math.sqrt(tam)), Math.ceil(tam / Math.ceil(Math.sqrt(tam)))];
+  const P = 72, B = 15, W = c * P + B * 2, H = f * P + B * 2, kraft = tam <= 6;   // 4 y 6 son café; 9 y 12, blancas
+  const [borde, cara, fondo] = kraft ? ["#A9835B", "#C9A57C", "#B08C64"] : ["#D3C9BB", "#FAF7F1", "#E6DED2"];
+  let d = "";
+  for (let i = 0; i < tam; i++) d += alfajorSvg(B + P * (i % c) + P / 2, B + P * Math.floor(i / c) + P / 2, i < neg ? "neg" : i < neg + bla ? "bla" : "");
+  return `<svg viewBox="-8 -5 ${W + 16} ${H + 18}" role="img" aria-label="Caja de ${tam} alfajores: ${neg} negros y ${bla} blancos">
+    <rect x="-2" y="5" width="${W + 4}" height="${H + 4}" rx="7" fill="#2A1A12" opacity=".12"/>
+    <rect width="${W}" height="${H}" rx="5" fill="${cara}" stroke="${borde}" stroke-width="1.2"/>
+    <path d="M0 0L${B - 4} ${B - 4}M${W} 0L${W - B + 4} ${B - 4}M0 ${H}L${B - 4} ${H - B + 4}M${W} ${H}L${W - B + 4} ${H - B + 4}" stroke="${borde}" stroke-width="1"/>
+    <rect x="${B - 4}" y="${B - 4}" width="${W - B * 2 + 8}" height="${H - B * 2 + 8}" rx="2" fill="${fondo}" stroke="${borde}" stroke-width="1"/>
+    <path d="M${B - 4} ${B - 4}H${W - B + 4}V${B + 1}H${B + 1}V${H - B + 4}H${B - 4}Z" fill="#2A1A12" opacity=".12"/>${d}</svg>`;
+}
 function dibujarCajas() {
   const el = $("#navidad"); if (!el) return;
   const cj = cajasCat(), a = st.arma;
-  const tams = `<div class="tam">${cj.map((p) => `<button data-t="${p.navidad}" class="${a && a.tam === p.navidad ? "sel" : ""}"><span style="font-size:18px">${p.navidad}</span> <small style="font-weight:500">alfajores</small><br><small style="font-weight:400">${precioTxt(p)}</small></button>`).join("")}</div>`;
+  const tams = `<div class="tam foto">${cj.map((p) => `<button data-t="${p.navidad}" class="${a && a.tam === p.navidad ? "sel" : ""}">${cajaSvg(p.navidad, Math.ceil(p.navidad / 2), Math.floor(p.navidad / 2))}<span style="font-size:18px">${p.navidad}</span> <small style="font-weight:500">alfajores</small><br><small style="font-weight:400">${precioTxt(p)}</small></button>`).join("")}</div>`;
   let cuerpo = "";
   if (a) {
     const c = cj.find((p) => p.navidad === a.tam), falta = a.tam - a.neg - a.bla;
     const precioAlf = (alfajores()[0] || {}).precio || 0;
-    cuerpo = `<div class="atajos"><button data-a="neg">Todo negro</button><button data-a="mix">Mitad y mitad</button><button data-a="bla">Todo blanco</button></div>
+    cuerpo = `<div class="vista">${cajaSvg(a.tam, a.neg, a.bla)}</div>
+      <div class="mut xs" style="text-align:center">Etiqueta terracota: negro · Etiqueta blanca: blanco. Imagen referencial.</div>
+      <div class="atajos"><button data-a="neg">Todo negro</button><button data-a="mix">Mitad y mitad</button><button data-a="bla">Todo blanco</button></div>
       <div class="fila" style="margin-top:6px"><div style="font-weight:500">⚫ Negro</div><div class="cant"><button data-s="neg" data-d="-1" aria-label="Quitar negro">−</button><span class="num">${a.neg}</span><button class="mas" data-s="neg" data-d="1" aria-label="Sumar negro">+</button></div></div>
       <div class="fila"><div style="font-weight:500">⚪ Blanco</div><div class="cant"><button data-s="bla" data-d="-1" aria-label="Quitar blanco">−</button><span class="num">${a.bla}</span><button class="mas" data-s="bla" data-d="1" aria-label="Sumar blanco">+</button></div></div>
       <div class="mut sm" style="margin:6px 0">${falta > 0 ? `Elige ${falta} más para completar la caja` : falta < 0 ? "Te pasaste: quita " + (-falta) : "¡Caja completa! 🎁"}</div>
