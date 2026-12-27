@@ -88,10 +88,22 @@ gmp-place-autocomplete{width:100%;color-scheme:light}
 .tam button.sel{background:var(--pri);border-color:var(--pri)}
 .tam.uno{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 6px}
 .tam.uno button{min-height:52px}.tam.uno b{font-size:18px;display:block}.tam.uno small{font-weight:400;font-size:12px}
-.nav{padding:12px 14px}.vista{margin:0}.vista svg{display:block;width:100%;height:172px}
-.sab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;text-align:center}.sab .cant{justify-content:center;gap:2px}
-.sab .cant button{width:44px;height:44px}.sab .cant .num{min-width:34px}
-.nav .atajos{flex-wrap:nowrap;margin:6px 0 0}.nav .atajos button{flex:1 1 auto;padding:0 4px;font-size:13px;white-space:nowrap}
+.nav{padding:12px 14px}.vista svg{display:block;width:100%;height:172px}
+.est{text-align:center;font-size:13px;font-weight:600;color:var(--ok);margin:2px 0}.est.falta{color:var(--pri-t)}
+.sab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}.sab .cant{justify-content:center;gap:2px}
+.sbn{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:500;margin-bottom:2px}
+.sab .cant button{width:44px;height:44px}.sab .cant .num{min-width:36px}.cant button:disabled{opacity:.4;cursor:default}
+.nav .atajos{flex-wrap:nowrap;margin:6px 0 0}.nav .atajos button{flex:1 1 0;min-height:44px;padding:0 4px;font-size:13px;white-space:nowrap}.atajos button.sel{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);font-weight:600}
+.gr{padding:12px 0}.gr+.gr{border-top:1px solid var(--bor2)}.gr .atajos button{font-size:15px;font-weight:600}
+.lk{border:0;background:transparent;color:var(--pri-t);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px}
+.it{display:flex;gap:12px;align-items:flex-start;padding:12px 0 4px;border-top:1px solid var(--bor)}.it.ed{background:#F6EDE6;margin:0 -8px;padding-left:8px;padding-right:8px;border-radius:12px}
+.itf{width:64px;flex-shrink:0;display:flex;justify-content:center}.itf svg{display:block;width:64px;height:58px}
+.acc{display:flex;gap:4px;margin:4px 0 0 -8px;flex-wrap:wrap}.acc button{min-height:44px;padding:0 8px;border:0;background:transparent;color:var(--pri-t);font:inherit;font-size:14px;font-weight:500;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.acc .dup{position:relative;color:var(--fg);font-weight:600;padding:0 12px;margin-left:8px;border-radius:999px;border:1px solid var(--pri);min-height:36px;align-self:center}.acc .dup::after{content:"";position:absolute;inset:-5px 0}
+.aviso{align-items:center;gap:12px;width:max-content}.aviso button{border:0;background:transparent;color:#E9B9A9;font:inherit;font-weight:700;cursor:pointer;min-height:44px;margin:-10px -8px -10px 0;padding:0 8px;white-space:nowrap}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.tot{transform-origin:left center}@media (max-width:380px){.barra .in{gap:8px}.barra #sig{font-size:14px;padding:0 10px}.barra .tot{font-size:18px}.acc button{padding:0 6px;font-size:13px}.acc .dup{padding:0 9px}.itf,.itf svg{width:52px}.it{gap:8px}.est{font-size:12px}}@media (max-width:340px){.nav .atajos{gap:4px}.nav .atajos button{font-size:12px}.gr .atajos button{font-size:14px}.sab .cant button{width:42px}.sab .cant .num{min-width:30px}.acc button{padding:0 4px}}
+@media (prefers-reduced-motion:no-preference){.pone{transform-box:fill-box;transform-origin:center;animation:pone .28s cubic-bezier(.2,1.3,.4,1)}@keyframes pone{from{transform:scale(.7);opacity:0}}.late{animation:late .35s ease-out}@keyframes late{40%{transform:scale(1.12)}}}
 .cajita{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--bor)}
 .cajita button.q{border:0;background:transparent;color:var(--pri-t);font:inherit;text-decoration:underline;cursor:pointer;padding:8px}
 </style>
@@ -119,7 +131,7 @@ const peso = (n) => "$" + Math.round(n).toLocaleString("es-CL");
 const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const BANDERA = '<svg viewBox="0 0 90 60"><rect width="90" height="60" fill="#fff"/><rect y="30" width="90" height="30" fill="#D52B1E"/><rect width="30" height="30" fill="#0039A6"/><polygon points="15,5 17.5,11.6 24.5,11.9 19,16.3 20.9,23.1 15,19.2 9.1,23.1 11,16.3 5.5,11.9 12.5,11.6" fill="#fff"/></svg>';
 const NOMBRES = ["Carrito", "Envío", "Pago", "Listo"];
-const st = { paso: 1, cat: null, cant: {}, cajas: [], arma: null, medio: "", fecha: "", codigo: "", vista: "", programar: false, fechaProg: "", entrega: "despacho", comuna: "", otra: "", direccion: "", ref: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)), enviando: false };
+const st = { paso: 1, cat: null, cant: {}, cajas: [], arma: null, editIx: -1, medio: "", fecha: "", codigo: "", vista: "", programar: false, fechaProg: "", entrega: "despacho", comuna: "", otra: "", direccion: "", ref: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)), enviando: false };
 
 // Ninguna consulta queda colgada para siempre (si no, el botón se quedaría en "Enviando…"): el mapa espera 7 s, el resto 40 s.
 (() => { const f0 = window.fetch.bind(window);
@@ -156,7 +168,11 @@ function guardarSesion() {
 function borrarSesion() { try { sessionStorage.removeItem("av_sesion"); } catch (e) {} }
 function leerSesion() { try { return JSON.parse(sessionStorage.getItem("av_sesion") || "null"); } catch (e) { return null; } }
 
-function avisar(t) { const a = $("#aviso"); a.textContent = t; a.style.display = "block"; clearTimeout(avisar.t); avisar.t = setTimeout(() => a.style.display = "none", Math.min(7000, 2500 + String(t).length * 45)); }
+function avisar(t, accion) {   // accion = [texto, función]: botón dentro del aviso (Duplicar, Deshacer)
+  const a = $("#aviso"); a.textContent = t; a.style.display = "flex"; clearTimeout(avisar.t);
+  if (accion) { const b = document.createElement("button"); b.textContent = accion[0]; b.onclick = () => { a.style.display = "none"; accion[1](); }; a.appendChild(b); }
+  avisar.t = setTimeout(() => a.style.display = "none", accion ? 6000 : Math.min(7000, 2500 + String(t).length * 45));
+}
 function sabor(n) { return String(n).trim().toLowerCase().replace(/^alfajor(es)?\s+(de\s+)?/, ""); }
 // Cajas que el cliente arma eligiendo sabores: las normales ("Caja de alfajores N") y las de campaña ("Caja de Navidad N").
 const ES_CAJA = /^caja de (navidad|alfajores)/i, ES_NAVIDAD = /^caja de navidad/i;
@@ -228,66 +244,123 @@ function indicador() {
   return `<div class="ind">${h}</div>`;
 }
 
-// Dibujo de la caja abierta vista desde arriba, con los sabores elegidos: etiqueta terracota = negro, etiqueta blanca = blanco.
+// ---------- Dibujo de los alfajores y las cajas ----------
+// Todo es SVG sin filtros (los filtros se ven borrosos y son lentos en iPhone): el volumen sale de degradados,
+// y el relieve del isotipo, de una copia clara corrida medio punto bajo el trazo original (que no se modifica).
 const FORMA_CAJA = { 4: [2, 2], 6: [3, 2], 8: [4, 2], 9: [3, 3], 12: [4, 3] };
-const SIMBOLO = `<g transform="translate(-14.4 -14.6) scale(.24)" fill="none" stroke="#2A1A12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 L60 108 L108 20"/><circle cx="47" cy="44" r="13" fill="#2A1A12" stroke="none"/><circle cx="73" cy="44" r="13" fill="#F3EEE6" stroke-width="2"/></g>`;
-function alfajorSvg(x, y, tipo) {
-  if (!tipo) return `<circle cx="${x}" cy="${y}" r="29" fill="none" stroke="#A98E74" stroke-width="1.5" stroke-dasharray="4 5"/>`;
-  const neg = tipo === "neg";
-  const pliegues = [20, 65, 110, 155, 200, 245, 290, 335].map((g) => `<path d="M0 -23 Q3 -28 1 -32" transform="rotate(${g})"/>`).join("");
-  return `<g transform="translate(${x} ${y})"><circle cy="3" r="33" fill="#2A1A12" opacity=".22"/>
-    <path d="M0-33C9-34 15-30 22-25 29-19 33-10 33 0 34 9 30 16 25 22 18 30 9 33 0 33-9 34-17 30-23 25-30 18-33 9-33 0-34-9-30-17-25-22-18-30-9-33 0-33Z" fill="#FBF9F5" stroke="#DDD3C6" stroke-width=".8"/>
-    <g fill="none" stroke="#CFC3B3" stroke-width="1" stroke-linecap="round">${pliegues}</g>
-    <circle r="20.5" fill="${neg ? "#BC7B69" : "#FFFFFF"}" stroke="${neg ? "#A96A59" : "#BC7B69"}" stroke-width="1"/>
-    ${SIMBOLO}</g>`;
-}
-function cajaSvg(tam, neg, bla) {
+(function definirDibujos() {
+  const iso = (trazo, lleno, hueco) => `<g fill="none" stroke="${trazo}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 L60 108 L108 20"/><circle cx="47" cy="44" r="13" fill="${lleno}" stroke="none"/><circle cx="73" cy="44" r="13" fill="${hueco}" stroke-width="2"/></g>`;
+  const pos = (dx, dy) => `translate(${-14.4 + dx} ${-14.6 + dy}) scale(.24)`;
+  let pliegues = "";
+  for (let i = 0; i < 20; i++) { const g = i * 18 + (i % 3) * 3, l = i % 2 ? 31.5 : 32.5;
+    pliegues += `<g transform="rotate(${g})"><path d="M-.6-22.5C1.6-26 2-29 .4-${l}L4.6-31.4C4.4-28 3-25 .6-22.5Z" fill="#8C7560" opacity=".17"/><path d="M-.8-22.8C-2-26-1.8-29-.6-${l}" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".95"/></g>`; }
+  const papel = `<ellipse cx="1.2" cy="5.5" rx="37" ry="35.5" fill="url(#avSombra)"/>
+    <path d="M0-33C9-34.2 15-30.5 22-25 29-19 33.4-10 33 0 34.2 9 30.4 16 25 22 18 29.6 9 33.2 0 33-9 34.2-17 30.4-23 25-30 18-33.4 9-33 0-34.2-9-30.4-17-25-22-18-29.6-9-33.2 0-33Z" fill="url(#avPapel)" stroke="#CDBFAE" stroke-width=".7"/>
+    ${pliegues}<circle r="23.6" fill="url(#avTapa)"/>`;
+  const etiqueta = (fondo, borde, luz) => `<circle cy=".9" r="20.9" fill="#2A1A12" opacity=".2"/><circle r="20.5" fill="url(#${fondo})" stroke="${borde}" stroke-width=".9"/>
+    <circle r="18.7" fill="none" stroke="${borde}" stroke-width=".45" opacity=".75"/>
+    <g transform="${pos(.45, .55)}" opacity="${luz}">${iso("#fff", "#fff", "#fff")}</g><g transform="${pos(0, 0)}">${iso("#2A1A12", "#2A1A12", "#F3EEE6")}</g>
+    <path d="M-17.6-7.4A19.2 19.2 0 0 1 7.4-17.6C-1.5-15.5-11-11-17.6-7.4Z" fill="#fff" opacity=".2"/>`;
+  const d = document.createElement("div");
+  d.style.cssText = "position:absolute;width:0;height:0;overflow:hidden"; d.setAttribute("aria-hidden", "true");   // no usar display:none: apaga los degradados
+  d.innerHTML = `<svg width="0" height="0"><defs>
+    <radialGradient id="avSombra"><stop offset=".72" stop-color="#2A1A12" stop-opacity=".42"/><stop offset="1" stop-color="#2A1A12" stop-opacity="0"/></radialGradient>
+    <radialGradient id="avPapel" cx=".38" cy=".32" r=".78"><stop offset="0" stop-color="#fff"/><stop offset=".62" stop-color="#F9F5EE"/><stop offset="1" stop-color="#DDD0BF"/></radialGradient>
+    <radialGradient id="avTapa" cx=".4" cy=".34" r=".75"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#EFE7DB"/></radialGradient>
+    <radialGradient id="avNegro" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#CE9382"/><stop offset=".55" stop-color="#BC7B69"/><stop offset="1" stop-color="#A56553"/></radialGradient>
+    <radialGradient id="avBlanco" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#FFFDF9"/><stop offset="1" stop-color="#EFE6DA"/></radialGradient>
+    <linearGradient id="avKraft" x2="1" y2="1"><stop offset="0" stop-color="#D3B189"/><stop offset="1" stop-color="#BD9669"/></linearGradient>
+    <linearGradient id="avKraftIn" x2="0" y2="1"><stop offset="0" stop-color="#96744E"/><stop offset=".25" stop-color="#AD8960"/><stop offset="1" stop-color="#B8946B"/></linearGradient>
+    <linearGradient id="avCaja" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF9"/><stop offset="1" stop-color="#EDE5D9"/></linearGradient>
+    <linearGradient id="avCajaIn" x2="0" y2="1"><stop offset="0" stop-color="#CFC3B2"/><stop offset=".25" stop-color="#DED4C6"/><stop offset="1" stop-color="#E6DDD0"/></linearGradient>
+    <symbol id="avneg" viewBox="-40 -40 80 84" overflow="visible">${papel}${etiqueta("avNegro", "#96584A", ".42")}</symbol>
+    <symbol id="avbla" viewBox="-40 -40 80 84" overflow="visible">${papel}${etiqueta("avBlanco", "#BC7B69", ".9")}</symbol></defs></svg>`;
+  document.body.appendChild(d);
+})();
+const alfIcono = (tipo, px) => `<svg width="${px}" height="${px}" viewBox="-40 -40 80 84" aria-hidden="true" style="flex-shrink:0"><use href="#av${tipo}" x="-40" y="-40" width="80" height="84"/></svg>`;
+function huecos(tam, neg, bla) { return Array.from({ length: tam }, (_, i) => (i < neg ? "neg" : i < neg + bla ? "bla" : "")); }
+function cajaSvg(tam, neg, bla, antes) {   // "antes" = lo que había dibujado: solo se anima el alfajor que cambió
   const [c, f] = FORMA_CAJA[tam] || [Math.ceil(Math.sqrt(tam)), Math.ceil(tam / Math.ceil(Math.sqrt(tam)))];
   const P = 72, B = 15, W = c * P + B * 2, H = f * P + B * 2, kraft = tam <= 6;   // 4 y 6 son café; 9 y 12, blancas
-  const [borde, cara, fondo] = kraft ? ["#A9835B", "#C9A57C", "#B08C64"] : ["#D3C9BB", "#FAF7F1", "#E6DED2"];
-  let d = "";
-  for (let i = 0; i < tam; i++) d += alfajorSvg(B + P * (i % c) + P / 2, B + P * Math.floor(i / c) + P / 2, i < neg ? "neg" : i < neg + bla ? "bla" : "");
+  const [borde, cara, fondo] = kraft ? ["#A07A52", "url(#avKraft)", "url(#avKraftIn)"] : ["#CDC1B0", "url(#avCaja)", "url(#avCajaIn)"], raya = kraft ? "#7A5B3A" : "#A98E74";
+  const d = huecos(tam, neg, bla).map((t, i) => { const x = B + P * (i % c) + P / 2, y = B + P * Math.floor(i / c) + P / 2;
+    return t ? `<g class="${antes && antes[i] !== t ? "pone" : ""}"><use href="#av${t}" x="${x - 40}" y="${y - 40}" width="80" height="84"/></g>`
+      : `<circle cx="${x}" cy="${y}" r="29" fill="#2A1A12" fill-opacity=".05" stroke="${raya}" stroke-width="1.5" stroke-dasharray="4 5"/>`; }).join("");
   return `<svg viewBox="-8 -5 ${W + 16} ${H + 18}" role="img" aria-label="Caja de ${tam} alfajores: ${neg} negros y ${bla} blancos">
-    <rect x="-2" y="5" width="${W + 4}" height="${H + 4}" rx="7" fill="#2A1A12" opacity=".12"/>
-    <rect width="${W}" height="${H}" rx="5" fill="${cara}" stroke="${borde}" stroke-width="1.2"/>
+    <rect x="-3" y="5" width="${W + 6}" height="${H + 5}" rx="8" fill="#2A1A12" opacity=".08"/><rect x="0" y="3" width="${W}" height="${H + 3}" rx="6" fill="#2A1A12" opacity=".14"/>
+    <rect width="${W}" height="${H}" rx="5" fill="${cara}" stroke="${borde}" stroke-width="1"/>
     <path d="M0 0L${B - 4} ${B - 4}M${W} 0L${W - B + 4} ${B - 4}M0 ${H}L${B - 4} ${H - B + 4}M${W} ${H}L${W - B + 4} ${H - B + 4}" stroke="${borde}" stroke-width="1"/>
-    <rect x="${B - 4}" y="${B - 4}" width="${W - B * 2 + 8}" height="${H - B * 2 + 8}" rx="2" fill="${fondo}" stroke="${borde}" stroke-width="1"/>
-    <path d="M${B - 4} ${B - 4}H${W - B + 4}V${B + 1}H${B + 1}V${H - B + 4}H${B - 4}Z" fill="#2A1A12" opacity=".12"/>${d}</svg>`;
+    <rect x="${B - 4}" y="${B - 4}" width="${W - B * 2 + 8}" height="${H - B * 2 + 8}" rx="2" fill="${fondo}" stroke="${borde}" stroke-width="1"/>${d}</svg>`;
+}
+
+// ---------- Armador de cajas ----------
+// La caja parte llena (mitad y mitad): agregarla así es 1 toque. Con la caja llena, + cambia un alfajor del otro sabor por este.
+// st.arma = caja en pantalla · tocada = el cliente cambió sabores · st.editIx = posición en st.cajas si está corrigiendo una ya agregada.
+function mitades(t) { return { neg: Math.ceil(t / 2), bla: Math.floor(t / 2) }; }
+function vistaCajas() { return st.vista !== "granel" && cajasCat().length > 0; }
+const precioCajaId = (id) => (todasCajas().find((p) => p.id === id) || {}).precio || 0;
+// La caja en pantalla que todavía no está en el pedido (o la corrección sin guardar). Es lo que antes la barra ignoraba.
+function cajaPendiente() {
+  const a = st.arma; if (!a || st.paso !== 1) return null;
+  const c = cajasCat().find((p) => p.navidad === a.tam), edita = st.editIx >= 0 && !!st.cajas[st.editIx], n = a.neg + a.bla;
+  if (!c || (!edita && n === 0)) return null;
+  if (!edita && !a.tocada && !(vistaCajas() && totales()[1] === 0)) return null;
+  return { a, c, edita, n, falta: a.tam - n, precio: c.precio - (edita ? precioCajaId(st.cajas[st.editIx].cajaId) : 0), unid: n - (edita ? st.cajas[st.editIx].tam : 0) };
+}
+function soltarCaja() { st.arma = null; st.editIx = -1; }
+function guardarCaja() {   // agrega la caja en pantalla al pedido, o guarda la corrección
+  const a = st.arma, c = a && cajasCat().find((p) => p.navidad === a.tam);
+  if (!c || a.neg + a.bla !== a.tam) return -1;
+  const k = { tam: a.tam, neg: a.neg, bla: a.bla, cajaId: c.id }; let i = st.editIx;
+  if (i >= 0 && st.cajas[i]) { const v = st.cajas[i]; st.cant[v.cajaId] = Math.max(0, (st.cant[v.cajaId] || 0) - 1); st.cajas[i] = k; }
+  else { if (st.cajas.length >= 50) { avisar("Para pedidos de más de 50 cajas, escríbenos por WhatsApp."); return -1; } st.cajas.push(k); i = st.cajas.length - 1; }
+  st.cant[c.id] = (st.cant[c.id] || 0) + 1; st.tamVer = a.tam; soltarCaja();
+  return i;
+}
+function cajaAGranel() {   // una caja a medio llenar se puede llevar suelta
+  const a = st.arma; if (!a) return;
+  st.cant[negroId()] = Math.min(100, (st.cant[negroId()] || 0) + a.neg); st.cant[blancoId()] = Math.min(100, (st.cant[blancoId()] || 0) + a.bla);
+  const n = a.neg + a.bla; soltarCaja(); st.vista = "granel"; dibujarPaso1(); barra();
+  avisar(`${n} alfajor${n !== 1 ? "es" : ""} a granel en tu pedido`);
 }
 function dibujarCajas() {
   const el = $("#navidad"); if (!el) return;
-  const cj = cajasCat();
-  if (cj.length && (!st.arma || !cj.some((p) => p.navidad === st.arma.tam))) st.arma = { tam: (cj.find((p) => p.navidad === st.tamVer) || cj[0]).navidad, neg: 0, bla: 0 };
-  const a = st.arma;
-  const tams = `<div class="tam uno">${cj.map((p) => `<button data-t="${p.navidad}" class="${a && a.tam === p.navidad ? "sel" : ""}" aria-label="Caja de ${p.navidad} alfajores"><b>${p.navidad}</b><small>${precioTxt(p)}</small></button>`).join("")}</div>`;
-  let cuerpo = "";
-  if (a) {   // una sola imagen: sin sabores elegidos muestra la caja llena de ejemplo; después, lo que va marcando el cliente
-    const c = cj.find((p) => p.navidad === a.tam), n = a.neg + a.bla, falta = a.tam - n;
-    const cta = (k, t) => `<div><div style="font-weight:500">${t}</div><div class="cant"><button data-s="${k}" data-d="-1" aria-label="Quitar">−</button><span class="num">${a[k]}</span><button class="mas" data-s="${k}" data-d="1" aria-label="Sumar">+</button></div></div>`;
-    cuerpo = `<div class="vista">${n ? cajaSvg(a.tam, a.neg, a.bla) : cajaSvg(a.tam, Math.ceil(a.tam / 2), Math.floor(a.tam / 2))}</div>
-      <div class="mut xs" style="text-align:center">Terracota: negro · Blanca: blanco · Imagen referencial</div>
-      <div class="sab">${cta("neg", "⚫ Negro")}${cta("bla", "⚪ Blanco")}</div>
-      <div class="atajos"><button data-a="neg">Todo negro</button><button data-a="mix">Mitad y mitad</button><button data-a="bla">Todo blanco</button></div>
-      <button class="btn cp" id="addcaja" style="margin:8px 0 0" ${falta !== 0 ? "disabled" : ""}>${falta > 0 ? (n ? `Elige ${falta} más` : `Elige tus ${a.tam} alfajores`) : `Agregar caja · ${peso(c.precio)}`}</button>`;
-  }
-  const lista = st.cajas.map((k, i) => `<div class="cajita"><div class="sm">🎁 Caja de ${k.tam} · ${peso((cj.find((p) => p.id === k.cajaId) || {}).precio || 0)}: ${k.neg ? k.neg + " negro" + (k.neg > 1 ? "s" : "") : ""}${k.neg && k.bla ? " y " : ""}${k.bla ? k.bla + " blanco" + (k.bla > 1 ? "s" : "") : ""}</div><button class="q" data-q="${i}">Quitar</button></div>`).join("");
-  el.innerHTML = `${enNavidad() ? `<h2 class="tit">🎄 Caja de Navidad personalizable</h2><div class="mut sm">Elige el tamaño y tus sabores. Va con cinta y etiqueta navideña para escribir a quién va dirigida.</div>` : `<div style="font-weight:500;text-align:center">Elige el tamaño y tus sabores</div>`}${tams}${cuerpo}`;
-  el.querySelectorAll(".tam button").forEach((b) => b.onclick = () => { const t = Number(b.dataset.t); if (st.arma && st.arma.tam === t) return; st.tamVer = t; st.arma = { tam: t, neg: 0, bla: 0 }; dibujarCajas(); barra(); });
-  el.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => { const t = st.arma.tam, a = b.dataset.a;
-    st.arma.neg = a === "neg" ? t : a === "bla" ? 0 : Math.ceil(t / 2); st.arma.bla = t - st.arma.neg; dibujarCajas(); barra(); });
-  el.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => { const k = b.dataset.s, n = st.arma.neg + st.arma.bla + Number(b.dataset.d); if (Number(b.dataset.d) > 0 && n > st.arma.tam) return; st.arma[k] = Math.max(0, st.arma[k] + Number(b.dataset.d)); dibujarCajas(); barra(); });
-  const ad = $("#addcaja"); if (ad) ad.onclick = () => {
-    const c = cj.find((p) => p.navidad === st.arma.tam);
-    st.cajas.push({ tam: st.arma.tam, neg: st.arma.neg, bla: st.arma.bla, cajaId: c.id });
-    st.cant[c.id] = (st.cant[c.id] || 0) + 1;
-    st.arma = null; dibujarPaso1(); barra(); avisar("Caja agregada al carrito 🎁");
-  };
-  el.querySelectorAll("[data-q]").forEach((b) => b.onclick = () => {
-    const k = st.cajas.splice(Number(b.dataset.q), 1)[0];
-    st.cant[k.cajaId] = Math.max(0, (st.cant[k.cajaId] || 0) - 1);
-    dibujarPaso1(); barra();
-  });
+  const foco = el.contains(document.activeElement) ? document.activeElement.getAttribute("data-f") : null;
+  const cj = cajasCat(); if (!cj.length) return;
+  if (!st.arma) st.editIx = -1;
+  if (!st.arma || !cj.some((p) => p.navidad === st.arma.tam)) { const t = (cj.find((p) => p.navidad === st.tamVer) || cj[0]).navidad; st.arma = { tam: t, ...mitades(t) }; st.editIx = -1; }
+  const a = st.arma, c = cj.find((p) => p.navidad === a.tam), n = a.neg + a.bla, falta = a.tam - n, edita = st.editIx >= 0, m = mitades(a.tam);
+  const antes = st.dibujo && st.dibujo.length === a.tam ? st.dibujo : null; st.dibujo = huecos(a.tam, a.neg, a.bla);
+  const cta = (k, t) => `<div class="sb"><div class="sbn">${alfIcono(k, 30)}${t}</div><div class="cant"><button data-s="${k}" data-d="-1" data-f="${k}-" aria-label="Quitar un ${t.toLowerCase()}" ${a[k] <= 0 ? "disabled" : ""}>−</button><span class="num">${a[k]}</span><button class="mas" data-s="${k}" data-d="1" data-f="${k}+" aria-label="Sumar un ${t.toLowerCase()}" ${a[k] >= a.tam ? "disabled" : ""}>+</button></div></div>`;
+  const at = (k, t, si) => `<button data-a="${k}" data-f="a${k}" aria-pressed="${si}" class="${si ? "sel" : ""}">${t}</button>`;
+  el.innerHTML = `${edita ? `<div class="fila"><b>Editando tu caja</b><button class="lk" id="cancedit">Cancelar</button></div>`
+      : enNavidad() ? `<h2 class="tit">🎄 Caja de Navidad</h2><div class="mut sm">Va con cinta y etiqueta navideña para escribir a quién va dirigida.</div>`
+      : `<div style="font-weight:500;text-align:center">Elige el tamaño y tus sabores</div>`}
+    <div class="tam uno" role="group" aria-label="Tamaño de la caja">${cj.map((p) => `<button data-t="${p.navidad}" data-f="t${p.navidad}" aria-pressed="${a.tam === p.navidad}" class="${a.tam === p.navidad ? "sel" : ""}" aria-label="Caja de ${p.navidad} alfajores, ${peso(p.precio)}"><b>${p.navidad}</b><small>${precioTxt(p)}</small></button>`).join("")}</div>
+    <div class="vista">${cajaSvg(a.tam, a.neg, a.bla, antes)}</div>
+    <div class="est ${falta ? "falta" : ""}" role="status">${falta > 0 ? `${falta === 1 ? "Falta 1" : "Faltan " + falta} para completar la caja` : `✓ ${sabTxt(a)}`} <span class="mut" style="font-weight:400">· Imagen referencial</span></div>
+    <div class="sab">${cta("neg", "Negro")}${cta("bla", "Blanco")}</div>
+    ${falta > 0 && n > 0 ? `<div class="atajos"><button data-c="neg" data-f="cneg">Completar con negro</button><button data-c="bla" data-f="cbla">Completar con blanco</button></div>`
+      : `<div class="atajos">${at("neg", "Todo negro", a.neg === a.tam)}${at("mix", "Mitad y mitad", a.neg === m.neg && a.bla === m.bla)}${at("bla", "Todo blanco", a.bla === a.tam)}</div>`}
+    <button class="btn cp" id="addcaja" data-f="add" style="margin:8px 0 0" ${falta ? "disabled" : ""}>${falta ? `${falta === 1 ? "Falta 1" : "Faltan " + falta} para agregarla` : edita ? `Guardar cambios · ${peso(c.precio)}` : `Agregar caja · ${peso(c.precio)}`}</button>
+    ${falta > 0 && n > 0 && !edita ? `<button class="lk" id="agranel" style="display:block;margin:2px auto 0">Mejor llevar ${n === 1 ? "este 1" : "estos " + n} a granel</button>` : ""}`;
+  const pinta = () => { dibujarCajas(); barra(); };
+  el.querySelectorAll("[data-t]").forEach((b) => b.onclick = () => { const t = Number(b.dataset.t); if (a.tam === t) return;
+    const todo = a.neg === a.tam ? { neg: t, bla: 0 } : a.bla === a.tam ? { neg: 0, bla: t } : mitades(t);   // "todo negro" se mantiene al cambiar de tamaño
+    st.tamVer = t; st.arma = { tam: t, ...todo, tocada: a.tocada }; pinta(); });
+  el.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => { const t = a.tam, k = b.dataset.a;
+    Object.assign(a, k === "neg" ? { neg: t, bla: 0 } : k === "bla" ? { neg: 0, bla: t } : mitades(t), { tocada: true }); pinta(); });
+  el.querySelectorAll("[data-c]").forEach((b) => b.onclick = () => { a[b.dataset.c] += falta; a.tocada = true; pinta(); });
+  el.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => { const k = b.dataset.s, o = k === "neg" ? "bla" : "neg", s = Number(b.dataset.d);
+    if (s > 0 && a.neg + a.bla >= a.tam) { if (a[o] <= 0) return; a[o]--; }   // caja llena: cambia uno por otro
+    a[k] = Math.max(0, a[k] + s); a.tocada = true; pinta(); });
+  $("#addcaja").onclick = () => { const i = guardarCaja(); if (i < 0) return; dibujarPaso1(); barra(); latir();
+    if (edita) avisar("Cambios guardados"); else avisar("Caja agregada", ["Duplicar", () => sumarCajaIgual(i)]); };
+  const g = $("#agranel"); if (g) g.onclick = cajaAGranel;
+  const x = $("#cancedit"); if (x) x.onclick = () => { soltarCaja(); dibujarPaso1(); barra(); };
+  if (foco) { const b = el.querySelector(`[data-f="${foco}"]`); if (b && !b.disabled) b.focus({ preventScroll: true }); }
 }
+function latir() { const t = $("#tot"); t.classList.remove("late"); void t.offsetWidth; t.classList.add("late"); }
 
 function bannerPendiente() {
   const p = st.pendiente; if (!p) return "";
@@ -321,15 +394,16 @@ function dibujarPaso1() {
     <button data-v="cajas" class="${vista === "cajas" ? "sel" : ""}" role="tab">🎁 ${enNavidad() ? "Cajas de Navidad" : "Cajas de alfajores"}<small>${st.cajas.length ? st.cajas.length + " en tu pedido" : "desde " + precioTxt(cajasCat().reduce((a, p) => (!a || p.precio < a.precio ? p : a), null) || {})}</small></button>
     <button data-v="granel" class="${vista === "granel" ? "sel" : ""}" role="tab">Alfajores a granel<small>${nSueltos ? nSueltos + " en tu pedido" : precioTxt(alfajores()[0] || {}) + " c/u"}</small></button>
   </div>` : ""}
-  <div class="card" id="carrito" style="margin-top:12px" hidden></div>
-  ${vista === "cajas" ? `<div class="card nav" id="navidad" style="margin-top:12px"></div>` : `
-  <div class="card" style="margin-top:12px"><h2 class="tit">Alfajores a granel</h2><div class="mut xs">Toca + para sumar.</div>
-    ${alfajores().map((p) => `<div class="fila prod"><div><div style="font-weight:500;font-size:16px">${/negro/i.test(p.nombre) ? "⚫" : "⚪"} ${esc(p.nombre)}</div><div class="mut sm">${precioTxt(p)} c/u</div></div>
-      <div class="cant"><button data-id="${p.id}" data-d="-1" aria-label="Quitar">−</button><span class="num" id="n${p.id}">${st.cant[p.id] || 0}</span><button class="mas" data-id="${p.id}" data-d="1" aria-label="Sumar">+</button></div></div>`).join("")}
+  ${vista === "cajas" ? `<div class="card nav" id="navidad" style="margin-top:12px;scroll-margin-top:12px"></div>` : `
+  <div class="card nav" style="margin-top:12px"><div style="font-weight:500;text-align:center">Elige cuántos quieres de cada uno</div>
+    ${alfajores().map((p) => { const k = /negro/i.test(p.nombre) ? "neg" : "bla"; return `<div class="gr"><div class="fila"><div class="sbn" style="justify-content:flex-start;gap:10px">${alfIcono(k, 56)}<div><div>${esc(nombreCorto(p.nombre))}</div><div class="mut sm" style="font-weight:400">${precioTxt(p)} c/u</div></div></div>
+      <div class="cant"><button data-id="${p.id}" data-d="-1" aria-label="Quitar un ${esc(nombreCorto(p.nombre)).toLowerCase()}">−</button><span class="num" id="n${p.id}" role="status">${st.cant[p.id] || 0}</span><button class="mas" data-id="${p.id}" data-d="1" aria-label="Sumar un ${esc(nombreCorto(p.nombre)).toLowerCase()}">+</button></div></div>
+      <div class="atajos">${[1, 3, 6, 12].map((n) => `<button data-id="${p.id}" data-d="${n}" aria-label="Sumar ${n} ${esc(nombreCorto(p.nombre)).toLowerCase()}">+${n}</button>`).join("")}</div></div>`; }).join("")}
   </div>`}
+  <div class="card" id="carrito" style="margin-top:12px;scroll-margin-top:12px" hidden></div>
   <div class="card sm" id="falta1" style="margin-top:12px;border-color:var(--pri);background:#F6EDE6" hidden></div>
   ${c.whatsapp ? `<a class="btn out" style="margin-top:12px" target="_blank" rel="noopener" href="https://wa.me/${waNum(c.whatsapp)}?text=${encodeURIComponent("Hola! Tengo una consulta sobre los alfajores.")}">💬 ¿Tienes alguna duda? Escríbenos</a>` : ""}`;
-  document.querySelectorAll(".cant button[data-id]").forEach((b) => b.onclick = () => { const id = Number(b.dataset.id) || b.dataset.id; st.cant[id] = Math.max(piso(id), Math.min(100, (st.cant[id] || 0) + Number(b.dataset.d))); $("#n" + id).textContent = st.cant[id]; barra(); });
+  document.querySelectorAll("button[data-id]").forEach((b) => b.onclick = () => { const id = Number(b.dataset.id) || b.dataset.id; st.cant[id] = Math.max(piso(id), Math.min(100, (st.cant[id] || 0) + Number(b.dataset.d))); $("#n" + id).textContent = st.cant[id]; barra(); if (Number(b.dataset.d) > 0) latir(); });
   if (vista === "cajas") dibujarCajas();
   document.querySelectorAll(".seg button").forEach((b) => b.onclick = () => { st.vista = b.dataset.v; dibujarPaso1(); barra(); });
 }
@@ -742,10 +816,15 @@ function dibujarPaso3(ped, pago) {
 // "Tu pedido": siempre visible en el paso 1, con todo lo que lleva y cómo quitarlo.
 function nombreCorto(n) { return /negro/i.test(n) ? "Negro" : /blanco/i.test(n) ? "Blanco" : sabor(n); }
 function sabTxt(k) { return [k.neg ? k.neg + " negro" + (k.neg > 1 ? "s" : "") : "", k.bla ? k.bla + " blanco" + (k.bla > 1 ? "s" : "") : ""].filter(Boolean).join(" y "); }
+function redibujar() {   // vuelve a dibujar el paso 1 sin perder el botón que se estaba usando (teclado y lectores de pantalla)
+  const f = document.activeElement && document.activeElement.getAttribute("data-f"); dibujarPaso1(); barra();
+  const b = f && document.querySelector(`#carrito [data-f="${CSS.escape(f)}"]`); if (b) b.focus({ preventScroll: true });
+}
 function quitarCaja(i) {
   const k = st.cajas.splice(i, 1)[0];
   if (k) st.cant[k.cajaId] = Math.max(0, (st.cant[k.cajaId] || 0) - 1);
-  dibujarPaso1(); barra();
+  if (st.editIx >= 0) soltarCaja();
+  redibujar();
 }
 // Cajas iguales (mismo tamaño y mismos sabores) se muestran juntas: "5 × Caja de 4", con − y + para cambiar cuántas.
 function claveCaja(k) { return k.cajaId + "|" + k.neg + "|" + k.bla; }
@@ -757,37 +836,51 @@ function gruposCajas() {
 }
 function sumarCajaIgual(i) {
   const k = st.cajas[i]; if (!k) return;
-  st.cajas.splice(i + 1, 0, { ...k });
+  if (st.cajas.length >= 50) { avisar("Para pedidos de más de 50 cajas, escríbenos por WhatsApp."); return; }
+  st.cajas.splice(i + 1, 0, { ...k }); if (st.editIx > i) st.editIx++;
   st.cant[k.cajaId] = (st.cant[k.cajaId] || 0) + 1;
-  dibujarPaso1(); barra();
+  redibujar(); latir();
+  avisar(`Ahora llevas ${indicesCaja(claveCaja(k)).length} cajas iguales de ${k.tam}`, ["Otra más", () => sumarCajaIgual(i)]);
 }
 function dibujarCarrito() {
   const el = $("#carrito"); if (!el) return;
+  const foco = el.contains(document.activeElement) ? document.activeElement.getAttribute("data-f") : null;
   const sueltos = alfajores().filter((p) => (st.cant[p.id] || 0) > 0);
-  if (!st.cajas.length && !sueltos.length) { el.hidden = true; return; }
+  if (!st.cajas.length && !sueltos.length) { el.hidden = true; el.innerHTML = ""; return; }
   el.hidden = false;
-  const precioCaja = (id) => (todasCajas().find((p) => p.id === id) || {}).precio || 0;
-  el.innerHTML = `<div class="fila" style="margin-bottom:4px"><h2 class="tit" style="margin:0">🛒 Tu pedido</h2><b>${peso(totales()[0])}</b></div>` +
-    `<div style="text-align:right;margin:-4px 0 4px"><a href="#" id="vaciar" class="xs" style="color:var(--mut)">Vaciar pedido</a></div>` +
-    gruposCajas().map((g) => `<div class="cl"><div style="min-width:0"><div style="font-weight:500">🎁 ${g.n} × Caja de ${g.k.tam}</div><div class="mut sm">${sabTxt(g.k)} · ${peso(precioCaja(g.k.cajaId))}${g.n > 1 ? " c/u = " + peso(precioCaja(g.k.cajaId) * g.n) : ""}</div></div>
-      <div class="mini2" style="flex-shrink:0"><button data-gm="${g.clave}" aria-label="Quitar una caja">−</button><span style="min-width:28px;text-align:center;font-weight:700;font-size:18px">${g.n}</span><button data-gp="${g.clave}" aria-label="Agregar otra caja igual">+</button></div></div>`).join("") +
-    sueltos.map((p) => `<div class="cl"><div style="min-width:0"><div style="font-weight:500">${/negro/i.test(p.nombre) ? "⚫ Negros" : /blanco/i.test(p.nombre) ? "⚪ Blancos" : esc(sabor(p.nombre))} a granel</div><div class="mut sm">${st.cant[p.id]} × ${peso(p.precio)} = ${peso(st.cant[p.id] * p.precio)}</div></div>
-      <button class="q" data-qg="${p.id}">Quitar</button></div>`).join("");
-  el.querySelectorAll("[data-gm]").forEach((b) => b.onclick = () => { const ix = indicesCaja(b.dataset.gm); if (ix.length) quitarCaja(ix[ix.length - 1]); });
-  el.querySelectorAll("[data-gp]").forEach((b) => b.onclick = () => { const ix = indicesCaja(b.dataset.gp); if (ix.length && ix.length < 50) sumarCajaIgual(ix[ix.length - 1]); });
-  const vz = $("#vaciar"); if (vz) vz.onclick = (e) => { e.preventDefault();
-    preguntar("¿Vaciar tu pedido?", "Se quitan todas las cajas y alfajores.", [["Sí, vaciar", "g", () => { st.cant = {}; st.cajas = []; st.arma = null; st.fecha = ""; dibujarPaso1(); barra(); }], ["No", "sec", () => {}]]); };
-  el.querySelectorAll("[data-qg]").forEach((b) => b.onclick = () => {   // las cantidades se cambian con + y − de "Alfajores a granel"; aquí solo se quita
-    const id = Number(b.dataset.qg) || b.dataset.qg;
-    st.cant[id] = 0; const n = $("#n" + id); if (n) n.textContent = 0;
-    barra();
-  });
+  const foto = () => ({ cant: { ...st.cant }, cajas: st.cajas.map((k) => ({ ...k })) });
+  const deshacer = (f) => ["Deshacer", () => { st.cant = f.cant; st.cajas = f.cajas; soltarCaja(); dibujarPaso1(); barra(); }];
+  const [t, u] = totales();
+  el.innerHTML = `<div class="fila" style="margin-bottom:4px"><h2 class="tit" style="margin:0">Tu pedido</h2><button class="lk" id="vaciar" data-f="vaciar">Vaciar</button></div>` +
+    gruposCajas().map((g) => { const nom = `caja de ${g.k.tam}, ${sabTxt(g.k)}`, ed = st.editIx >= 0 && st.cajas[st.editIx] && claveCaja(st.cajas[st.editIx]) === g.clave;
+      return `<div class="it${ed ? " ed" : ""}"><div class="itf">${cajaSvg(g.k.tam, g.k.neg, g.k.bla)}</div><div style="min-width:0;flex:1"><div class="fila" style="align-items:flex-start"><div style="font-weight:600">${g.n} × Caja de ${g.k.tam}</div><b>${peso(precioCajaId(g.k.cajaId) * g.n)}</b></div>
+        <div class="mut sm">${sabTxt(g.k)}${g.n > 1 ? " · " + peso(precioCajaId(g.k.cajaId)) + " c/u" : ""}</div>
+        <div class="acc"><button class="dup" data-dup="${g.clave}" data-f="d${g.clave}" aria-label="Duplicar ${nom}">Duplicar</button><button data-ed="${g.clave}" data-f="e${g.clave}" aria-label="Editar ${nom}">${ed ? "Editando" : "Editar"}</button><button data-el="${g.clave}" data-f="x${g.clave}" aria-label="${g.n > 1 ? "Quitar una" : "Eliminar"} ${nom}">${g.n > 1 ? "Quitar una" : "Eliminar"}</button></div></div></div>`; }).join("") +
+    sueltos.map((p) => { const k = /negro/i.test(p.nombre) ? "neg" : "bla";
+      return `<div class="it"><div class="itf">${alfIcono(k, 50)}</div><div style="min-width:0;flex:1"><div class="fila" style="align-items:flex-start"><div style="font-weight:600">${st.cant[p.id]} × ${esc(nombreCorto(p.nombre))} a granel</div><b>${peso(st.cant[p.id] * p.precio)}</b></div><div class="mut sm">${peso(p.precio)} c/u</div>
+        <div class="acc"><button data-eg="${p.id}">Editar</button><button data-qg="${p.id}">Eliminar</button></div></div></div>`; }).join("") +
+    `<div class="fila" style="border-top:1px solid var(--bor);padding-top:10px"><span class="mut sm">${u} alfajor${u !== 1 ? "es" : ""} en total</span><b>${peso(t)}</b></div>`;
+  el.querySelectorAll("[data-dup]").forEach((b) => b.onclick = () => { const ix = indicesCaja(b.dataset.dup); if (ix.length) sumarCajaIgual(ix[ix.length - 1]); });
+  el.querySelectorAll("[data-ed]").forEach((b) => b.onclick = () => { const ix = indicesCaja(b.dataset.ed); if (!ix.length) return; const i = ix[ix.length - 1], k = st.cajas[i];
+    if (!cajasCat().some((p) => p.navidad === k.tam)) { avisar("Ese tamaño ya no está disponible. Puedes eliminarla y elegir otra."); return; }
+    st.vista = "cajas"; st.arma = { tam: k.tam, neg: k.neg, bla: k.bla }; st.editIx = i; st.dibujo = null; dibujarPaso1(); barra(); $("#navidad").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  el.querySelectorAll("[data-el]").forEach((b) => b.onclick = () => { const ix = indicesCaja(b.dataset.el); if (!ix.length) return; const f = foto(); quitarCaja(ix[ix.length - 1]); avisar("Caja eliminada", deshacer(f)); });
+  el.querySelectorAll("[data-eg]").forEach((b) => b.onclick = () => { st.vista = "granel"; dibujarPaso1(); barra(); const x = $("#n" + b.dataset.eg); if (x) x.scrollIntoView({ behavior: "smooth", block: "center" }); });
+  el.querySelectorAll("[data-qg]").forEach((b) => b.onclick = () => { const id = Number(b.dataset.qg) || b.dataset.qg, f = foto(); st.cant[id] = 0; dibujarPaso1(); barra(); avisar("Eliminado del pedido", deshacer(f)); });
+  $("#vaciar").onclick = () => { const f = foto(); st.cant = {}; st.cajas = []; st.fecha = ""; soltarCaja(); dibujarPaso1(); barra(); avisar("Pedido vacío", deshacer(f)); };
+  if (foco) { const b = el.querySelector(`[data-f="${CSS.escape(foco)}"]`); if (b) b.focus({ preventScroll: true }); }
 }
 function barra() {
-  const [t, u] = totales();
+  const [t0, u0] = totales(), pen = cajaPendiente();
+  const t = t0 + (pen ? pen.precio : 0), u = u0 + (pen ? pen.unid : 0);   // incluye la caja que está en pantalla y aún no se agrega
   const e = st.paso === 2 ? envioActual() : 0;
   $("#tot").textContent = peso(t + (e || 0));
   $("#unid").textContent = `${u} alfajor${u !== 1 ? "es" : ""}` + (st.paso === 2 && st.entrega === "despacho" ? (e ? " + envío" : "") : "");
+  if (st.paso === 1) $("#unid").textContent = !u && !pen ? "Tu pedido está vacío" : !pen ? `${u} alfajor${u !== 1 ? "es" : ""}` + (window.innerWidth > 380 ? " · Ver pedido" : "")
+    : pen.falta ? `Caja de ${pen.a.tam}: ${pen.falta === 1 ? "falta" : "faltan"} ${pen.falta}` : pen.edita ? `${u} alfajores · sin guardar` : u0 ? `${u0} + caja de ${pen.a.tam}` : `Caja de ${pen.a.tam} lista`;
+  const sg = $('.seg [data-v="granel"] small'), ns = st.paso === 1 && st.cat ? alfajores().reduce((x, p) => x + (st.cant[p.id] || 0), 0) : 0;
+  if (sg) sg.textContent = ns ? ns + " en tu pedido" : "";
+  if (sg && !ns) sg.innerHTML = precioTxt(alfajores()[0] || {}) + " c/u";
   $("#barra").hidden = st.paso >= NOMBRES.length;
   $("#sig").hidden = st.paso === 3;   // en el pago la barra solo lleva el total y "← Volver a Envío"
   if (st.paso === 3 && st.ped) { $("#tot").textContent = peso(st.ped.total); $("#unid").textContent = "Total a pagar"; }
@@ -805,8 +898,8 @@ function barra() {
   }
   $("#atras").hidden = (st.paso !== 2 && st.paso !== 3) || (st.paso === 3 && (st.avisoMp === "pending" || st.avisoMp === "in_process"));
   $("#atras").textContent = st.paso === 3 ? "← Envío" : "← Carrito";
-  $("#sig").textContent = st.paso === 1 ? "Continuar al envío →" : (st.enviando ? "Enviando…" : "Ir a pagar →");
-  $("#sig").disabled = (st.paso === 1 && u <= 0 && !(st.arma && st.arma.neg + st.arma.bla > 0)) || st.enviando;   // con una caja a medio armar también se puede seguir
+  $("#sig").textContent = st.paso === 1 ? (pen && !pen.falta ? (pen.edita ? "Guardar y continuar →" : "Agregar y continuar →") : "Continuar al envío →") : (st.enviando ? "Enviando…" : "Ir a pagar →");
+  $("#sig").disabled = (st.paso === 1 && u0 <= 0 && !pen) || st.enviando;
   guardarSesion();
 }
 
@@ -974,17 +1067,15 @@ $("#tot").style.cursor = "pointer";
 $("#tot").onclick = () => { if (st.paso !== 1) return; const c = $("#carrito"); if (c && !c.hidden) c.scrollIntoView({ behavior: "smooth", block: "center" }); };
 $("#sig").onclick = () => {
   if (st.paso !== 1) { enviar(); return; }
-  if (st.arma && st.arma.neg + st.arma.bla > 0) {   // armó una caja pero no tocó "Agregar caja"
-    const c = cajasCat().find((p) => p.navidad === st.arma.tam), falta = st.arma.tam - st.arma.neg - st.arma.bla;
-    if (falta === 0 && c) {
-      st.cajas.push({ tam: st.arma.tam, neg: st.arma.neg, bla: st.arma.bla, cajaId: c.id }); st.cant[c.id] = (st.cant[c.id] || 0) + 1; st.arma = null;
-      avisar("Agregamos tu caja al pedido 🎁");
-    } else {
-      preguntar("Tu caja no está completa", `A la caja de ${st.arma.tam} le ${falta > 0 ? `faltan ${falta} alfajor${falta > 1 ? "es" : ""}` : `sobran ${-falta}`}. ¿Qué quieres hacer?`,
-        [["Completar la caja", "g", () => { const n = $("#navidad"); if (n) n.scrollIntoView({ behavior: "smooth", block: "center" }); }],
-         ["Seguir sin esa caja", "sec", () => { st.arma = null; dibujarPaso1(); barra(); if (totales()[1] > 0) irA(2); }]]);
-      return;
-    }
+  const pen = cajaPendiente();
+  if (pen && !pen.falta) { if (guardarCaja() < 0) return; }
+  else if (pen) {
+    const a = pen.a, seguir = () => { if (guardarCaja() >= 0) irA(2); };
+    preguntar(`${pen.falta === 1 ? "Falta 1 alfajor" : `Faltan ${pen.falta} alfajores`} en tu caja de ${a.tam}`, `Llevas ${sabTxt(a) || "la caja vacía"}. ¿Cómo la completamos?`,
+      [["Completar con negro y continuar", "g", () => { a.neg += pen.falta; seguir(); }], ["Completar con blanco y continuar", "g", () => { a.bla += pen.falta; seguir(); }],
+       ...(pen.edita ? [["Dejar la caja como estaba", "sec", () => { soltarCaja(); dibujarPaso1(); barra(); }]]
+         : [[`Llevar ${pen.n === 1 ? "este alfajor" : `estos ${pen.n}`} a granel`, "sec", cajaAGranel], ...(totales()[1] > 0 ? [["Continuar sin esa caja", "sec", () => { soltarCaja(); irA(2); }]] : [])])]);
+    return;
   }
   if (totales()[1] > 0) irA(2);
 };
