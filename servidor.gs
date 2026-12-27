@@ -623,7 +623,7 @@ function cuerpoCorreo(f, I, tipo) {
 ${envio ? `<tr><td style="padding:4px 0">Envío</td><td style="padding:4px 0;text-align:right">${pesos(envio)}</td></tr>` : ""}
 <tr><td style="padding:8px 0;border-top:1px solid #E6DDD2"><b>Total</b></td><td style="padding:8px 0;border-top:1px solid #E6DDD2;text-align:right"><b>${pesos(f[I.total])}</b></td></tr></table>
 <p style="font-size:14px;margin:14px 0 0">${dia ? "📅 Entrega el <b>" + dia + "</b><br>" : ""}${entrega}</p>${boton}
-<p style="font-size:12px;color:#8a7a6c;margin-top:24px;text-align:center">Alfajores Vicencio · <a href="${PAGINA}" style="color:#8a7a6c">alfajoresvicencio.cl</a> · @alfajores_vicencio</p>
+<p style="font-size:12px;color:#8a7a6c;margin-top:24px;text-align:center">Alfajores Vicencio · <a href="${PAGINA}" style="color:#8a7a6c">alfajoresvicencio.cl</a> · @alfajoresvicencio</p>
 </div></div>`;
 }
 
