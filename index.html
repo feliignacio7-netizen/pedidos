@@ -86,10 +86,12 @@ gmp-place-autocomplete{width:100%;color-scheme:light}
 .nav h2{margin:0}.tam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}@media (max-width:380px){.tam{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tam button{min-width:0;min-height:56px;line-height:1.15;padding:6px 4px;border-radius:12px;border:1.5px solid var(--bor2);background:var(--sup);color:var(--fg);font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation}
 .tam button.sel{background:var(--pri);border-color:var(--pri)}
-.tam.foto{grid-template-columns:repeat(2,minmax(0,1fr))}
-.tam.foto button{padding:10px 8px 12px}.tam.foto button.sel{background:#F6EDE6;box-shadow:inset 0 0 0 1px var(--pri)}
-.tam.foto svg{display:block;width:100%;height:112px;margin-bottom:8px}
-.vista{margin:4px 0 6px}.vista svg{display:block;width:100%;height:auto;max-height:250px}
+.tam.uno{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 6px}
+.tam.uno button{min-height:52px}.tam.uno b{font-size:18px;display:block}.tam.uno small{font-weight:400;font-size:12px}
+.nav{padding:12px 14px}.vista{margin:0}.vista svg{display:block;width:100%;height:172px}
+.sab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;text-align:center}.sab .cant{justify-content:center;gap:2px}
+.sab .cant button{width:44px;height:44px}.sab .cant .num{min-width:34px}
+.nav .atajos{flex-wrap:nowrap;margin:6px 0 0}.nav .atajos button{flex:1 1 auto;padding:0 4px;font-size:13px;white-space:nowrap}
 .cajita{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--bor)}
 .cajita button.q{border:0;background:transparent;color:var(--pri-t);font:inherit;text-decoration:underline;cursor:pointer;padding:8px}
 </style>
@@ -254,23 +256,23 @@ function cajaSvg(tam, neg, bla) {
 }
 function dibujarCajas() {
   const el = $("#navidad"); if (!el) return;
-  const cj = cajasCat(), a = st.arma;
-  const tams = `<div class="tam foto">${cj.map((p) => `<button data-t="${p.navidad}" class="${a && a.tam === p.navidad ? "sel" : ""}">${cajaSvg(p.navidad, Math.ceil(p.navidad / 2), Math.floor(p.navidad / 2))}<span style="font-size:18px">${p.navidad}</span> <small style="font-weight:500">alfajores</small><br><small style="font-weight:400">${precioTxt(p)}</small></button>`).join("")}</div>`;
+  const cj = cajasCat();
+  if (cj.length && (!st.arma || !cj.some((p) => p.navidad === st.arma.tam))) st.arma = { tam: (cj.find((p) => p.navidad === st.tamVer) || cj[0]).navidad, neg: 0, bla: 0 };
+  const a = st.arma;
+  const tams = `<div class="tam uno">${cj.map((p) => `<button data-t="${p.navidad}" class="${a && a.tam === p.navidad ? "sel" : ""}" aria-label="Caja de ${p.navidad} alfajores"><b>${p.navidad}</b><small>${precioTxt(p)}</small></button>`).join("")}</div>`;
   let cuerpo = "";
-  if (a) {
-    const c = cj.find((p) => p.navidad === a.tam), falta = a.tam - a.neg - a.bla;
-    const precioAlf = (alfajores()[0] || {}).precio || 0;
-    cuerpo = `<div class="vista">${cajaSvg(a.tam, a.neg, a.bla)}</div>
-      <div class="mut xs" style="text-align:center">Etiqueta terracota: negro · Etiqueta blanca: blanco. Imagen referencial.</div>
+  if (a) {   // una sola imagen: sin sabores elegidos muestra la caja llena de ejemplo; después, lo que va marcando el cliente
+    const c = cj.find((p) => p.navidad === a.tam), n = a.neg + a.bla, falta = a.tam - n;
+    const cta = (k, t) => `<div><div style="font-weight:500">${t}</div><div class="cant"><button data-s="${k}" data-d="-1" aria-label="Quitar">−</button><span class="num">${a[k]}</span><button class="mas" data-s="${k}" data-d="1" aria-label="Sumar">+</button></div></div>`;
+    cuerpo = `<div class="vista">${n ? cajaSvg(a.tam, a.neg, a.bla) : cajaSvg(a.tam, Math.ceil(a.tam / 2), Math.floor(a.tam / 2))}</div>
+      <div class="mut xs" style="text-align:center">Terracota: negro · Blanca: blanco · Imagen referencial</div>
+      <div class="sab">${cta("neg", "⚫ Negro")}${cta("bla", "⚪ Blanco")}</div>
       <div class="atajos"><button data-a="neg">Todo negro</button><button data-a="mix">Mitad y mitad</button><button data-a="bla">Todo blanco</button></div>
-      <div class="fila" style="margin-top:6px"><div style="font-weight:500">⚫ Negro</div><div class="cant"><button data-s="neg" data-d="-1" aria-label="Quitar negro">−</button><span class="num">${a.neg}</span><button class="mas" data-s="neg" data-d="1" aria-label="Sumar negro">+</button></div></div>
-      <div class="fila"><div style="font-weight:500">⚪ Blanco</div><div class="cant"><button data-s="bla" data-d="-1" aria-label="Quitar blanco">−</button><span class="num">${a.bla}</span><button class="mas" data-s="bla" data-d="1" aria-label="Sumar blanco">+</button></div></div>
-      <div class="mut sm" style="margin:6px 0">${falta > 0 ? `Elige ${falta} más para completar la caja` : falta < 0 ? "Te pasaste: quita " + (-falta) : "¡Caja completa! 🎁"}</div>
-      <button class="btn cp" id="addcaja" ${falta !== 0 ? "disabled" : ""}>Agregar caja · ${peso(c.precio)}</button>`;
+      <button class="btn cp" id="addcaja" style="margin:8px 0 0" ${falta !== 0 ? "disabled" : ""}>${falta > 0 ? (n ? `Elige ${falta} más` : `Elige tus ${a.tam} alfajores`) : `Agregar caja · ${peso(c.precio)}`}</button>`;
   }
   const lista = st.cajas.map((k, i) => `<div class="cajita"><div class="sm">🎁 Caja de ${k.tam} · ${peso((cj.find((p) => p.id === k.cajaId) || {}).precio || 0)}: ${k.neg ? k.neg + " negro" + (k.neg > 1 ? "s" : "") : ""}${k.neg && k.bla ? " y " : ""}${k.bla ? k.bla + " blanco" + (k.bla > 1 ? "s" : "") : ""}</div><button class="q" data-q="${i}">Quitar</button></div>`).join("");
-  el.innerHTML = `${enNavidad() ? `<h2 class="tit">🎄 Caja de Navidad personalizable</h2><div class="mut sm">Elige el tamaño y tus sabores. Va con cinta y etiqueta navideña para escribir a quién va dirigida.</div>` : `<h2 class="tit">🎁 Caja de alfajores personalizable</h2><div class="mut sm">Elige el tamaño y tus sabores.</div>`}${tams}${cuerpo}`;
-  el.querySelectorAll(".tam button").forEach((b) => b.onclick = () => { const t = Number(b.dataset.t); st.arma = st.arma && st.arma.tam === t ? null : { tam: t, neg: 0, bla: 0 }; dibujarCajas(); barra(); });
+  el.innerHTML = `${enNavidad() ? `<h2 class="tit">🎄 Caja de Navidad personalizable</h2><div class="mut sm">Elige el tamaño y tus sabores. Va con cinta y etiqueta navideña para escribir a quién va dirigida.</div>` : `<div style="font-weight:500;text-align:center">Elige el tamaño y tus sabores</div>`}${tams}${cuerpo}`;
+  el.querySelectorAll(".tam button").forEach((b) => b.onclick = () => { const t = Number(b.dataset.t); if (st.arma && st.arma.tam === t) return; st.tamVer = t; st.arma = { tam: t, neg: 0, bla: 0 }; dibujarCajas(); barra(); });
   el.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => { const t = st.arma.tam, a = b.dataset.a;
     st.arma.neg = a === "neg" ? t : a === "bla" ? 0 : Math.ceil(t / 2); st.arma.bla = t - st.arma.neg; dibujarCajas(); barra(); });
   el.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => { const k = b.dataset.s, n = st.arma.neg + st.arma.bla + Number(b.dataset.d); if (Number(b.dataset.d) > 0 && n > st.arma.tam) return; st.arma[k] = Math.max(0, st.arma[k] + Number(b.dataset.d)); dibujarCajas(); barra(); });
