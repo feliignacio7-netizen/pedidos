@@ -8,6 +8,7 @@
 <title>Pedidos · Alfajores Vicencio</title>
 <link rel="icon" type="image/png" href="favicon-pedidos.png?v=verde">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=verde">
+<link rel="preload" as="image" href="alfajor-negro-1.webp"><link rel="preload" as="image" href="alfajor-blanco-1.webp">
 <link rel="manifest" href="manifest.webmanifest?v=verde">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -88,22 +89,40 @@ gmp-place-autocomplete{width:100%;color-scheme:light}
 .tam button.sel{background:var(--pri);border-color:var(--pri)}
 .tam.uno{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 6px}
 .tam.uno button{min-height:52px}.tam.uno b{font-size:18px;display:block}.tam.uno small{font-weight:400;font-size:12px}
-.nav{padding:12px 14px}.vista svg{display:block;width:100%;height:172px}
-.est{text-align:center;font-size:13px;font-weight:600;color:var(--ok);margin:2px 0}.est.falta{color:var(--pri-t)}
-.sab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}.sab .cant{justify-content:center;gap:2px}
-.sbn{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:500;margin-bottom:2px}
-.sab .cant button{width:44px;height:44px}.sab .cant .num{min-width:36px}.cant button:disabled{opacity:.4;cursor:default}
-.nav .atajos{flex-wrap:nowrap;margin:6px 0 0}.nav .atajos button{flex:1 1 0;min-height:44px;padding:0 4px;font-size:13px;white-space:nowrap}.atajos button.sel{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);font-weight:600}
-.gr{padding:12px 0}.gr+.gr{border-top:1px solid var(--bor2)}.gr .atajos button{font-size:15px;font-weight:600}
+.nav{padding:12px 14px}
+:root{--alto:clamp(136px,22vh,196px)}@supports (height:1svh){:root{--alto:clamp(136px,22svh,196px)}}
+.alf{display:block;border:0;padding:0;background-color:transparent;background-repeat:no-repeat;background-position:50% 51%,50% 50%,50% 50%;background-size:37% auto,100% 100%,100% 100%;border-radius:50%}
+.alf.neg{background-image:url(isotipo.svg),url(alfajor-negro-1.webp),radial-gradient(closest-side,#BC7B69 60%,#FBF9F5 62%,#EFE7DB 84%,transparent 86%)}.alf.neg.v2{background-image:url(isotipo.svg),url(alfajor-negro-2.webp)}.alf.neg.v3{background-image:url(isotipo.svg),url(alfajor-negro-3.webp)}
+.alf.bla{background-image:url(isotipo.svg),url(alfajor-blanco-1.webp),radial-gradient(closest-side,#fff 58%,#BC7B69 59% 62%,#EFE7DB 63% 84%,transparent 86%)}.alf.bla.v2{background-image:url(isotipo.svg),url(alfajor-blanco-2.webp)}.alf.bla.v3{background-image:url(isotipo.svg),url(alfajor-blanco-3.webp)}
+.vista{display:flex;justify-content:center;padding:2px 0 12px}
+.caja{--k:min(calc((min(100vw,460px) - 84px)/var(--c)),calc(var(--alto)/var(--f)));border:9px solid;border-radius:5px;box-shadow:0 0 0 .5px rgba(42,26,18,.35),0 2px 3px rgba(42,26,18,.22),0 12px 16px -7px rgba(42,26,18,.42)}
+.caja.kraft{border-color:#D8B88F #BC9669 #AF8759 #CDAA7E}.caja.blanca{border-color:#FFFEFB #EDE5DA #E0D6C8 #F8F3EB}
+.fondo{display:grid;grid-template-columns:repeat(var(--c),var(--k));grid-auto-rows:var(--k);border-radius:1px;box-shadow:inset 0 7px 9px -2px rgba(42,26,18,.42),inset 5px 0 8px -3px rgba(42,26,18,.3),inset 0 0 0 .5px rgba(42,26,18,.35)}
+.kraft .fondo{background:#B28E65 url(carton-kraft.webp) 0 0/160px}.blanca .fondo{background:#E4DBCE url(carton-blanco.webp) 0 0/160px;box-shadow:inset 0 6px 9px -2px rgba(42,26,18,.26),inset 5px 0 8px -3px rgba(42,26,18,.18),inset 0 0 0 .5px rgba(42,26,18,.25)}
+.fondo button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font:inherit;color:#2A1A12}.fondo button:active{transform:scale(.94)}
+.alf.hueco{position:relative}.alf.hueco::before{content:"";position:absolute;inset:13%;border:1.5px dashed rgba(42,26,18,.5);border-radius:50%;background:rgba(42,26,18,.05)}button.hueco::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;line-height:1}
+.caja.chica{--k:calc(54px/var(--m));border-width:3px;border-radius:3px;box-shadow:0 0 0 .5px rgba(42,26,18,.35),0 2px 4px rgba(42,26,18,.25)}.chica .fondo{box-shadow:inset 0 2px 3px rgba(42,26,18,.25)}
+.est{text-align:center;font-size:13px;line-height:18px;color:var(--mut)}.est.bien{color:var(--ok);font-weight:600}.est.falta{color:var(--pri-t);font-weight:600}
+.sab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.sab .cant{justify-content:center;gap:0}.sab .cant button{width:46px;height:46px}
+.sn{min-width:62px;text-align:center;line-height:1}.sn .num{display:block;font-size:21px}.sl{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);margin-top:3px}
+.pt{width:10px;height:10px;border-radius:50%;background:var(--pri);border:1.5px solid var(--pri)}.pt.bla{background:#fff}
+.cant button:disabled{opacity:.4;cursor:default}
+.nav .atajos{flex-wrap:nowrap;margin:8px 0 0}.nav .atajos button{flex:1 1 0;min-height:44px;padding:0 4px;font-size:13px;white-space:nowrap}.atajos button.sel{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);font-weight:600}
+#addcaja{margin:8px 0 0;height:48px}#addcaja.otra{background:var(--sup);border:1.5px solid var(--pri)}#agranel{display:block;margin:0 auto}.ref{font-size:11px;text-align:center;margin-top:6px}
+.gr{padding:10px 0}.gr+.gr{border-top:1px solid var(--bor2)}.gr .atajos button{font-size:15px;font-weight:600}.sbn{display:flex;align-items:center;gap:10px;font-weight:500}
 .lk{border:0;background:transparent;color:var(--pri-t);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px}
 .it{display:flex;gap:12px;align-items:flex-start;padding:12px 0 4px;border-top:1px solid var(--bor)}.it.ed{background:#F6EDE6;margin:0 -8px;padding-left:8px;padding-right:8px;border-radius:12px}
-.itf{width:64px;flex-shrink:0;display:flex;justify-content:center}.itf svg{display:block;width:64px;height:58px}
-.acc{display:flex;gap:4px;margin:4px 0 0 -8px;flex-wrap:wrap}.acc button{min-height:44px;padding:0 8px;border:0;background:transparent;color:var(--pri-t);font:inherit;font-size:14px;font-weight:500;cursor:pointer;touch-action:manipulation;white-space:nowrap}
-.acc .dup{position:relative;color:var(--fg);font-weight:600;padding:0 12px;margin-left:8px;border-radius:999px;border:1px solid var(--pri);min-height:36px;align-self:center}.acc .dup::after{content:"";position:absolute;inset:-5px 0}
-.aviso{align-items:center;gap:12px;width:max-content}.aviso button{border:0;background:transparent;color:#E9B9A9;font:inherit;font-weight:700;cursor:pointer;min-height:44px;margin:-10px -8px -10px 0;padding:0 8px;white-space:nowrap}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
-.tot{transform-origin:left center}@media (max-width:380px){.barra .in{gap:8px}.barra #sig{font-size:14px;padding:0 10px}.barra .tot{font-size:18px}.acc button{padding:0 6px;font-size:13px}.acc .dup{padding:0 9px}.itf,.itf svg{width:52px}.it{gap:8px}.est{font-size:12px}}@media (max-width:340px){.nav .atajos{gap:4px}.nav .atajos button{font-size:12px}.gr .atajos button{font-size:14px}.sab .cant button{width:42px}.sab .cant .num{min-width:30px}.acc button{padding:0 4px}}
-@media (prefers-reduced-motion:no-preference){.pone{transform-box:fill-box;transform-origin:center;animation:pone .28s cubic-bezier(.2,1.3,.4,1)}@keyframes pone{from{transform:scale(.7);opacity:0}}.late{animation:late .35s ease-out}@keyframes late{40%{transform:scale(1.12)}}}
+.itf{width:62px;flex-shrink:0;display:flex;justify-content:center;padding-top:2px}.itt{min-width:0;flex:1}
+.acc{display:flex;gap:2px;margin-top:4px}.acc button{min-height:44px;padding:0 8px;border:0;background:transparent;color:var(--pri-t);font:inherit;font-size:14px;font-weight:500;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.acc button:first-child:not(.dup){margin-left:-8px}.acc .dup{position:relative;display:inline-flex;align-items:center;gap:6px;color:var(--fg);font-weight:600;padding:0 12px;border-radius:999px;border:1px solid var(--pri);min-height:36px;align-self:center;margin-right:2px}.acc .dup::after{content:"";position:absolute;inset:-5px 0}
+.aviso{align-items:center;gap:12px;width:max-content;top:calc(14px + env(safe-area-inset-top,0px))}.aviso button{border:0;background:transparent;color:#E9B9A9;font:inherit;font-weight:700;cursor:pointer;min-height:44px;margin:-10px -8px -10px 0;padding:0 8px;white-space:nowrap}
+#resumen{flex-shrink:0;border:0;background:transparent;padding:4px 0;margin:0;font:inherit;color:var(--fg);text-align:left;cursor:pointer;min-height:44px}#resumen span{display:block}
+.tot{transform-origin:left center}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+@media (max-height:740px){.wrap{padding-top:10px;gap:8px}.logo{width:164px}.ind{margin:0;align-items:center}.ind .p{flex-direction:row;width:auto;font-size:12px}.ind .n{width:24px;height:24px;font-size:12px}.ind .l{margin:0 6px}.seg{margin-top:8px}.seg button{min-height:52px;padding:6px}#navidad{margin-top:8px!important}.nav{padding:10px 12px}.tam.uno{margin:0 0 6px}.tam.uno button{min-height:48px}.vista{padding-bottom:8px}.sab{margin-top:4px}.nav .atajos,#addcaja{margin-top:6px}}
+@media (max-height:600px){:root{--alto:124px}.logo{width:132px}#navidad .atajos{margin-top:4px}}
+@media (max-width:380px){.barra .in{gap:8px}.barra #sig{font-size:14px;padding:0 10px}.barra .tot{font-size:18px}.acc button{padding:0 5px;font-size:13px}.acc .dup{padding:0 9px;gap:4px}.it{gap:8px}}
+@media (max-width:340px){.nav{padding-left:10px;padding-right:10px}.nav .atajos{gap:4px}.nav .atajos button{font-size:12px;padding:0 2px}.gr .atajos button{font-size:14px}.sab{gap:2px}.sab .cant button{width:42px;height:44px}.sn{min-width:50px}.sl{font-size:11px;gap:3px}.pt{width:8px;height:8px}.acc .dup svg{display:none}}
+@media (prefers-reduced-motion:no-preference){.pone{animation:pone .26s cubic-bezier(.2,1.3,.4,1)}@keyframes pone{from{transform:scale(.72) translateY(-8px);opacity:.2}}.late{animation:late .35s ease-out}@keyframes late{40%{transform:scale(1.12)}}.it.nuevo{animation:nuevo 1.1s ease-out}@keyframes nuevo{from{background:#EBCFC4}}}
 .cajita{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--bor)}
 .cajita button.q{border:0;background:transparent;color:var(--pri-t);font:inherit;text-decoration:underline;cursor:pointer;padding:8px}
 </style>
@@ -116,7 +135,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 </div>
 <div class="barra" id="barra" hidden>
   <div class="in">
-    <div><div class="mut xs" id="unid">0 alfajores</div><div class="tot" id="tot">$0</div></div>
+    <button type="button" id="resumen"><span class="mut xs" id="unid" role="status">0 alfajores</span><span class="tot" id="tot">$0</span></button>
     <div style="display:flex;gap:8px;flex:1;justify-content:flex-end">
       <button class="btn sec" id="atras" hidden>← Atrás</button>
       <button class="btn g" id="sig" disabled>Continuar →</button>
@@ -244,62 +263,28 @@ function indicador() {
   return `<div class="ind">${h}</div>`;
 }
 
-// ---------- Dibujo de los alfajores y las cajas ----------
-// Todo es SVG sin filtros (los filtros se ven borrosos y son lentos en iPhone): el volumen sale de degradados,
-// y el relieve del isotipo, de una copia clara corrida medio punto bajo el trazo original (que no se modifica).
-const FORMA_CAJA = { 4: [2, 2], 6: [3, 2], 8: [4, 2], 9: [3, 3], 12: [4, 3] };
-(function definirDibujos() {
-  const iso = (trazo, lleno, hueco) => `<g fill="none" stroke="${trazo}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 L60 108 L108 20"/><circle cx="47" cy="44" r="13" fill="${lleno}" stroke="none"/><circle cx="73" cy="44" r="13" fill="${hueco}" stroke-width="2"/></g>`;
-  const pos = (dx, dy) => `translate(${-14.4 + dx} ${-14.6 + dy}) scale(.24)`;
-  let pliegues = "";
-  for (let i = 0; i < 20; i++) { const g = i * 18 + (i % 3) * 3, l = i % 2 ? 31.5 : 32.5;
-    pliegues += `<g transform="rotate(${g})"><path d="M-.6-22.5C1.6-26 2-29 .4-${l}L4.6-31.4C4.4-28 3-25 .6-22.5Z" fill="#8C7560" opacity=".17"/><path d="M-.8-22.8C-2-26-1.8-29-.6-${l}" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".95"/></g>`; }
-  const papel = `<ellipse cx="1.2" cy="5.5" rx="37" ry="35.5" fill="url(#avSombra)"/>
-    <path d="M0-33C9-34.2 15-30.5 22-25 29-19 33.4-10 33 0 34.2 9 30.4 16 25 22 18 29.6 9 33.2 0 33-9 34.2-17 30.4-23 25-30 18-33.4 9-33 0-34.2-9-30.4-17-25-22-18-29.6-9-33.2 0-33Z" fill="url(#avPapel)" stroke="#CDBFAE" stroke-width=".7"/>
-    ${pliegues}<circle r="23.6" fill="url(#avTapa)"/>`;
-  const etiqueta = (fondo, borde, luz) => `<circle cy=".9" r="20.9" fill="#2A1A12" opacity=".2"/><circle r="20.5" fill="url(#${fondo})" stroke="${borde}" stroke-width=".9"/>
-    <circle r="18.7" fill="none" stroke="${borde}" stroke-width=".45" opacity=".75"/>
-    <g transform="${pos(.45, .55)}" opacity="${luz}">${iso("#fff", "#fff", "#fff")}</g><g transform="${pos(0, 0)}">${iso("#2A1A12", "#2A1A12", "#F3EEE6")}</g>
-    <path d="M-17.6-7.4A19.2 19.2 0 0 1 7.4-17.6C-1.5-15.5-11-11-17.6-7.4Z" fill="#fff" opacity=".2"/>`;
-  const d = document.createElement("div");
-  d.style.cssText = "position:absolute;width:0;height:0;overflow:hidden"; d.setAttribute("aria-hidden", "true");   // no usar display:none: apaga los degradados
-  d.innerHTML = `<svg width="0" height="0"><defs>
-    <radialGradient id="avSombra"><stop offset=".72" stop-color="#2A1A12" stop-opacity=".42"/><stop offset="1" stop-color="#2A1A12" stop-opacity="0"/></radialGradient>
-    <radialGradient id="avPapel" cx=".38" cy=".32" r=".78"><stop offset="0" stop-color="#fff"/><stop offset=".62" stop-color="#F9F5EE"/><stop offset="1" stop-color="#DDD0BF"/></radialGradient>
-    <radialGradient id="avTapa" cx=".4" cy=".34" r=".75"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#EFE7DB"/></radialGradient>
-    <radialGradient id="avNegro" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#CE9382"/><stop offset=".55" stop-color="#BC7B69"/><stop offset="1" stop-color="#A56553"/></radialGradient>
-    <radialGradient id="avBlanco" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#FFFDF9"/><stop offset="1" stop-color="#EFE6DA"/></radialGradient>
-    <linearGradient id="avKraft" x2="1" y2="1"><stop offset="0" stop-color="#D3B189"/><stop offset="1" stop-color="#BD9669"/></linearGradient>
-    <linearGradient id="avKraftIn" x2="0" y2="1"><stop offset="0" stop-color="#96744E"/><stop offset=".25" stop-color="#AD8960"/><stop offset="1" stop-color="#B8946B"/></linearGradient>
-    <linearGradient id="avCaja" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF9"/><stop offset="1" stop-color="#EDE5D9"/></linearGradient>
-    <linearGradient id="avCajaIn" x2="0" y2="1"><stop offset="0" stop-color="#CFC3B2"/><stop offset=".25" stop-color="#DED4C6"/><stop offset="1" stop-color="#E6DDD0"/></linearGradient>
-    <symbol id="avneg" viewBox="-40 -40 80 84" overflow="visible">${papel}${etiqueta("avNegro", "#96584A", ".42")}</symbol>
-    <symbol id="avbla" viewBox="-40 -40 80 84" overflow="visible">${papel}${etiqueta("avBlanco", "#BC7B69", ".9")}</symbol></defs></svg>`;
-  document.body.appendChild(d);
-})();
-const alfIcono = (tipo, px) => `<svg width="${px}" height="${px}" viewBox="-40 -40 80 84" aria-hidden="true" style="flex-shrink:0"><use href="#av${tipo}" x="-40" y="-40" width="80" height="84"/></svg>`;
-function huecos(tam, neg, bla) { return Array.from({ length: tam }, (_, i) => (i < neg ? "neg" : i < neg + bla ? "bla" : "")); }
-function cajaSvg(tam, neg, bla, antes) {   // "antes" = lo que había dibujado: solo se anima el alfajor que cambió
-  const [c, f] = FORMA_CAJA[tam] || [Math.ceil(Math.sqrt(tam)), Math.ceil(tam / Math.ceil(Math.sqrt(tam)))];
-  const P = 72, B = 15, W = c * P + B * 2, H = f * P + B * 2, kraft = tam <= 6;   // 4 y 6 son café; 9 y 12, blancas
-  const [borde, cara, fondo] = kraft ? ["#A07A52", "url(#avKraft)", "url(#avKraftIn)"] : ["#CDC1B0", "url(#avCaja)", "url(#avCajaIn)"], raya = kraft ? "#7A5B3A" : "#A98E74";
-  const d = huecos(tam, neg, bla).map((t, i) => { const x = B + P * (i % c) + P / 2, y = B + P * Math.floor(i / c) + P / 2;
-    return t ? `<g class="${antes && antes[i] !== t ? "pone" : ""}"><use href="#av${t}" x="${x - 40}" y="${y - 40}" width="80" height="84"/></g>`
-      : `<circle cx="${x}" cy="${y}" r="29" fill="#2A1A12" fill-opacity=".05" stroke="${raya}" stroke-width="1.5" stroke-dasharray="4 5"/>`; }).join("");
-  return `<svg viewBox="-8 -5 ${W + 16} ${H + 18}" role="img" aria-label="Caja de ${tam} alfajores: ${neg} negros y ${bla} blancos">
-    <rect x="-3" y="5" width="${W + 6}" height="${H + 5}" rx="8" fill="#2A1A12" opacity=".08"/><rect x="0" y="3" width="${W}" height="${H + 3}" rx="6" fill="#2A1A12" opacity=".14"/>
-    <rect width="${W}" height="${H}" rx="5" fill="${cara}" stroke="${borde}" stroke-width="1"/>
-    <path d="M0 0L${B - 4} ${B - 4}M${W} 0L${W - B + 4} ${B - 4}M0 ${H}L${B - 4} ${H - B + 4}M${W} ${H}L${W - B + 4} ${H - B + 4}" stroke="${borde}" stroke-width="1"/>
-    <rect x="${B - 4}" y="${B - 4}" width="${W - B * 2 + 8}" height="${H - B * 2 + 8}" rx="2" fill="${fondo}" stroke="${borde}" stroke-width="1"/>${d}</svg>`;
+// ---------- Alfajores y cajas en pantalla ----------
+// Cada alfajor es una imagen (papel y etiqueta, con luz y arrugas) con el isotipo en SVG encima, siempre nítido. La caja es una grilla de botones.
+const FORMA_CAJA = { 4: [2, 2], 6: [3, 2], 8: [4, 2], 9: [3, 3], 12: [4, 3] };   // columnas, filas
+const formaCaja = (t) => FORMA_CAJA[t] || [Math.ceil(Math.sqrt(t)), Math.ceil(t / Math.ceil(Math.sqrt(t)))];
+const alfIcono = (tipo, px) => `<span class="alf ${tipo} v1" style="width:${px}px;height:${px}px" aria-hidden="true"></span>`;
+const claseHueco = (t, i, c) => `alf ${t || "hueco"} v${(i + Math.floor(i / c)) % 3 + 1}`;
+const llenar = (tam, neg, bla) => Array.from({ length: tam }, (_, i) => (i < neg ? "neg" : i < neg + bla ? "bla" : ""));
+function cajaHtml(tam, h, mini) {   // 4 y 6 son cajas café; 9 y 12, blancas
+  const [c, f] = formaCaja(tam), forma = `--c:${c};--f:${f};--m:${Math.max(c, f)}`, clase = `caja ${tam <= 6 ? "kraft" : "blanca"}`;
+  return mini ? `<div class="${clase} chica" style="${forma}" aria-hidden="true"><div class="fondo">${h.map((t, i) => `<i class="${claseHueco(t, i, c)}"></i>`).join("")}</div></div>`
+    : `<div class="${clase}" style="${forma}"><div class="fondo" role="group" aria-label="Alfajores de la caja">${h.map((t, i) => `<button type="button" data-h="${i}"></button>`).join("")}</div></div>`;
 }
 
 // ---------- Armador de cajas ----------
-// La caja parte llena (mitad y mitad): agregarla así es 1 toque. Con la caja llena, + cambia un alfajor del otro sabor por este.
-// st.arma = caja en pantalla · tocada = el cliente cambió sabores · st.editIx = posición en st.cajas si está corrigiendo una ya agregada.
-function mitades(t) { return { neg: Math.ceil(t / 2), bla: Math.floor(t / 2) }; }
+// La caja parte llena (mitad y mitad): agregarla así es 1 toque. Tocar un alfajor le cambia el sabor; con la caja llena, + cambia uno del otro sabor por este.
+// st.arma = { tam, h: sabor de cada espacio, neg, bla, tocada } · tocada = el cliente cambió sabores · st.editIx = posición en st.cajas si corrige una ya agregada.
+function mitades(t) { return [Math.ceil(t / 2), Math.floor(t / 2)]; }
+function nuevaArma(tam, neg, bla, tocada) { return { tam, h: llenar(tam, neg, bla), neg, bla, tocada: !!tocada }; }
+function ponerSabores(h) { const a = st.arma; a.h = h; a.neg = h.filter((x) => x === "neg").length; a.bla = h.filter((x) => x === "bla").length; a.tocada = true; }
 function vistaCajas() { return st.vista !== "granel" && cajasCat().length > 0; }
 const precioCajaId = (id) => (todasCajas().find((p) => p.id === id) || {}).precio || 0;
-// La caja en pantalla que todavía no está en el pedido (o la corrección sin guardar). Es lo que antes la barra ignoraba.
+// La caja en pantalla que todavía no está en el pedido (o la corrección sin guardar): la barra de abajo la cuenta.
 function cajaPendiente() {
   const a = st.arma; if (!a || st.paso !== 1) return null;
   const c = cajasCat().find((p) => p.navidad === a.tam), edita = st.editIx >= 0 && !!st.cajas[st.editIx], n = a.neg + a.bla;
@@ -308,57 +293,81 @@ function cajaPendiente() {
   return { a, c, edita, n, falta: a.tam - n, precio: c.precio - (edita ? precioCajaId(st.cajas[st.editIx].cajaId) : 0), unid: n - (edita ? st.cajas[st.editIx].tam : 0) };
 }
 function soltarCaja() { st.arma = null; st.editIx = -1; }
-function guardarCaja() {   // agrega la caja en pantalla al pedido, o guarda la corrección
+function guardarCaja() {   // agrega la caja en pantalla al pedido, o guarda la corrección. Devuelve su posición (-1 si no se pudo)
   const a = st.arma, c = a && cajasCat().find((p) => p.navidad === a.tam);
   if (!c || a.neg + a.bla !== a.tam) return -1;
   const k = { tam: a.tam, neg: a.neg, bla: a.bla, cajaId: c.id }; let i = st.editIx;
   if (i >= 0 && st.cajas[i]) { const v = st.cajas[i]; st.cant[v.cajaId] = Math.max(0, (st.cant[v.cajaId] || 0) - 1); st.cajas[i] = k; }
   else { if (st.cajas.length >= 50) { avisar("Para pedidos de más de 50 cajas, escríbenos por WhatsApp."); return -1; } st.cajas.push(k); i = st.cajas.length - 1; }
-  st.cant[c.id] = (st.cant[c.id] || 0) + 1; st.tamVer = a.tam; soltarCaja();
+  st.cant[c.id] = (st.cant[c.id] || 0) + 1; st.tamVer = a.tam; st.ultima = claveCaja(k); st.editIx = -1;
+  st.arma = nuevaArma(a.tam, a.neg, a.bla);   // queda la misma mezcla en pantalla: volver a tocar "Agregar" suma otra igual
   return i;
 }
 function cajaAGranel() {   // una caja a medio llenar se puede llevar suelta
-  const a = st.arma; if (!a) return;
+  const a = st.arma; if (!a) return; const f = fotoPedido(), n = a.neg + a.bla;
   st.cant[negroId()] = Math.min(100, (st.cant[negroId()] || 0) + a.neg); st.cant[blancoId()] = Math.min(100, (st.cant[blancoId()] || 0) + a.bla);
-  const n = a.neg + a.bla; soltarCaja(); st.vista = "granel"; dibujarPaso1(); barra();
-  avisar(`${n} alfajor${n !== 1 ? "es" : ""} a granel en tu pedido`);
+  soltarCaja(); st.vista = "granel"; dibujarPaso1(); barra(); latir();
+  avisar(`${n} alfajor${n !== 1 ? "es" : ""} a granel en tu pedido`, deshacerA(f));
 }
-function dibujarCajas() {
+const copiaArma = (a) => (a ? { ...a, h: [...a.h] } : null);
+function fotoPedido() { return { cant: { ...st.cant }, cajas: st.cajas.map((k) => ({ ...k })), vista: st.vista, arma: copiaArma(st.arma), editIx: st.editIx }; }
+function deshacerA(f) { return ["Deshacer", () => { st.cant = f.cant; st.cajas = f.cajas; st.vista = f.vista; st.arma = copiaArma(f.arma); st.editIx = f.editIx; dibujarPaso1(); barra(); }]; }
+
+function dibujarCajas() {   // arma los controles una vez; los cambios de sabor solo pasan por pintarCaja()
   const el = $("#navidad"); if (!el) return;
-  const foco = el.contains(document.activeElement) ? document.activeElement.getAttribute("data-f") : null;
   const cj = cajasCat(); if (!cj.length) return;
   if (!st.arma) st.editIx = -1;
-  if (!st.arma || !cj.some((p) => p.navidad === st.arma.tam)) { const t = (cj.find((p) => p.navidad === st.tamVer) || cj[0]).navidad; st.arma = { tam: t, ...mitades(t) }; st.editIx = -1; }
-  const a = st.arma, c = cj.find((p) => p.navidad === a.tam), n = a.neg + a.bla, falta = a.tam - n, edita = st.editIx >= 0, m = mitades(a.tam);
-  const antes = st.dibujo && st.dibujo.length === a.tam ? st.dibujo : null; st.dibujo = huecos(a.tam, a.neg, a.bla);
-  const cta = (k, t) => `<div class="sb"><div class="sbn">${alfIcono(k, 30)}${t}</div><div class="cant"><button data-s="${k}" data-d="-1" data-f="${k}-" aria-label="Quitar un ${t.toLowerCase()}" ${a[k] <= 0 ? "disabled" : ""}>−</button><span class="num">${a[k]}</span><button class="mas" data-s="${k}" data-d="1" data-f="${k}+" aria-label="Sumar un ${t.toLowerCase()}" ${a[k] >= a.tam ? "disabled" : ""}>+</button></div></div>`;
-  const at = (k, t, si) => `<button data-a="${k}" data-f="a${k}" aria-pressed="${si}" class="${si ? "sel" : ""}">${t}</button>`;
-  el.innerHTML = `${edita ? `<div class="fila"><b>Editando tu caja</b><button class="lk" id="cancedit">Cancelar</button></div>`
-      : enNavidad() ? `<h2 class="tit">🎄 Caja de Navidad</h2><div class="mut sm">Va con cinta y etiqueta navideña para escribir a quién va dirigida.</div>`
-      : `<div style="font-weight:500;text-align:center">Elige el tamaño y tus sabores</div>`}
-    <div class="tam uno" role="group" aria-label="Tamaño de la caja">${cj.map((p) => `<button data-t="${p.navidad}" data-f="t${p.navidad}" aria-pressed="${a.tam === p.navidad}" class="${a.tam === p.navidad ? "sel" : ""}" aria-label="Caja de ${p.navidad} alfajores, ${peso(p.precio)}"><b>${p.navidad}</b><small>${precioTxt(p)}</small></button>`).join("")}</div>
-    <div class="vista">${cajaSvg(a.tam, a.neg, a.bla, antes)}</div>
-    <div class="est ${falta ? "falta" : ""}" role="status">${falta > 0 ? `${falta === 1 ? "Falta 1" : "Faltan " + falta} para completar la caja` : `✓ ${sabTxt(a)}`} <span class="mut" style="font-weight:400">· Imagen referencial</span></div>
-    <div class="sab">${cta("neg", "Negro")}${cta("bla", "Blanco")}</div>
-    ${falta > 0 && n > 0 ? `<div class="atajos"><button data-c="neg" data-f="cneg">Completar con negro</button><button data-c="bla" data-f="cbla">Completar con blanco</button></div>`
-      : `<div class="atajos">${at("neg", "Todo negro", a.neg === a.tam)}${at("mix", "Mitad y mitad", a.neg === m.neg && a.bla === m.bla)}${at("bla", "Todo blanco", a.bla === a.tam)}</div>`}
-    <button class="btn cp" id="addcaja" data-f="add" style="margin:8px 0 0" ${falta ? "disabled" : ""}>${falta ? `${falta === 1 ? "Falta 1" : "Faltan " + falta} para agregarla` : edita ? `Guardar cambios · ${peso(c.precio)}` : `Agregar caja · ${peso(c.precio)}`}</button>
-    ${falta > 0 && n > 0 && !edita ? `<button class="lk" id="agranel" style="display:block;margin:2px auto 0">Mejor llevar ${n === 1 ? "este 1" : "estos " + n} a granel</button>` : ""}`;
-  const pinta = () => { dibujarCajas(); barra(); };
-  el.querySelectorAll("[data-t]").forEach((b) => b.onclick = () => { const t = Number(b.dataset.t); if (a.tam === t) return;
-    const todo = a.neg === a.tam ? { neg: t, bla: 0 } : a.bla === a.tam ? { neg: 0, bla: t } : mitades(t);   // "todo negro" se mantiene al cambiar de tamaño
-    st.tamVer = t; st.arma = { tam: t, ...todo, tocada: a.tocada }; pinta(); });
-  el.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => { const t = a.tam, k = b.dataset.a;
-    Object.assign(a, k === "neg" ? { neg: t, bla: 0 } : k === "bla" ? { neg: 0, bla: t } : mitades(t), { tocada: true }); pinta(); });
-  el.querySelectorAll("[data-c]").forEach((b) => b.onclick = () => { a[b.dataset.c] += falta; a.tocada = true; pinta(); });
-  el.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => { const k = b.dataset.s, o = k === "neg" ? "bla" : "neg", s = Number(b.dataset.d);
-    if (s > 0 && a.neg + a.bla >= a.tam) { if (a[o] <= 0) return; a[o]--; }   // caja llena: cambia uno por otro
-    a[k] = Math.max(0, a[k] + s); a.tocada = true; pinta(); });
-  $("#addcaja").onclick = () => { const i = guardarCaja(); if (i < 0) return; dibujarPaso1(); barra(); latir();
-    if (edita) avisar("Cambios guardados"); else avisar("Caja agregada", ["Duplicar", () => sumarCajaIgual(i)]); };
-  const g = $("#agranel"); if (g) g.onclick = cajaAGranel;
-  const x = $("#cancedit"); if (x) x.onclick = () => { soltarCaja(); dibujarPaso1(); barra(); };
-  if (foco) { const b = el.querySelector(`[data-f="${foco}"]`); if (b && !b.disabled) b.focus({ preventScroll: true }); }
+  if (!st.arma || !cj.some((p) => p.navidad === st.arma.tam)) { const t = (cj.find((p) => p.navidad === st.tamVer) || cj[0]).navidad; st.arma = nuevaArma(t, ...mitades(t)); st.editIx = -1; }
+  const edita = st.editIx >= 0, clave = [edita, enNavidad(), ...cj.map((p) => p.id + ":" + p.precio)].join("|");
+  if (el.dataset.k !== clave) {
+    el.dataset.k = clave;
+    const cta = (k, t, uno) => `<div class="cant" role="group" aria-label="${t}"><button data-s="${k}" data-d="-1" aria-label="Quitar un ${uno}">−</button><div class="sn"><span class="num" id="s${k}"></span><span class="sl"><i class="pt ${k}"></i>${t}</span></div><button class="mas" data-s="${k}" data-d="1" aria-label="Sumar un ${uno}">+</button></div>`;
+    el.innerHTML = `${edita ? `<div class="fila"><b>Editando tu caja</b><button class="lk" id="cancedit">Cancelar</button></div>` : enNavidad() ? `<h2 class="tit">🎄 Caja de Navidad</h2><div class="mut sm">Va con cinta y etiqueta navideña para escribir a quién va dirigida.</div>` : ""}
+      <div class="tam uno" role="group" aria-label="Tamaño de la caja">${cj.map((p) => `<button data-t="${p.navidad}" aria-label="Caja de ${p.navidad} alfajores, ${peso(p.precio)}"><b>${p.navidad}</b><small>${precioTxt(p)}</small></button>`).join("")}</div>
+      <div class="vista" id="vista"></div>
+      <div class="est" id="est" role="status"></div>
+      <div class="sab">${cta("neg", "Negro", "negro")}${cta("bla", "Blanco", "blanco")}</div>
+      <div class="atajos" id="atajos"><button data-a="neg">Todo negro</button><button data-a="mix">Mitad y mitad</button><button data-a="bla">Todo blanco</button></div>
+      <div class="atajos" id="completar" hidden><button data-c="neg">Completar con negro</button><button data-c="bla">Completar con blanco</button></div>
+      <button class="btn cp" id="addcaja"></button>
+      <button class="lk" id="agranel" hidden></button>
+      <div class="mut ref">Imagen referencial</div>`;
+    const pinta = () => { pintarCaja(); barra(); };
+    el.querySelectorAll("[data-t]").forEach((b) => b.onclick = () => { const a = st.arma, t = Number(b.dataset.t); if (a.tam === t) return;
+      const [x, y] = a.neg === a.tam ? [t, 0] : a.bla === a.tam ? [0, t] : mitades(t);   // "todo negro" se mantiene al cambiar de tamaño
+      st.tamVer = t; st.arma = nuevaArma(t, x, y, a.tocada); pinta(); });
+    el.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => { const t = st.arma.tam, k = b.dataset.a; ponerSabores(llenar(t, ...(k === "neg" ? [t, 0] : k === "bla" ? [0, t] : mitades(t)))); pinta(); });
+    el.querySelectorAll("[data-c]").forEach((b) => b.onclick = () => { ponerSabores(st.arma.h.map((x) => x || b.dataset.c)); pinta(); });
+    el.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => { const h = [...st.arma.h], k = b.dataset.s; let i;
+      if (Number(b.dataset.d) < 0) { i = h.lastIndexOf(k); if (i < 0) return; h[i] = ""; }
+      else { i = h.indexOf(""); if (i < 0) i = k === "neg" ? h.indexOf("bla") : h.lastIndexOf("neg"); if (i < 0) return; h[i] = k; }   // caja llena: cambia uno por otro
+      ponerSabores(h); pinta(); });
+    $("#vista").onclick = (e) => { const b = e.target.closest("[data-h]"); if (!b) return; const h = [...st.arma.h], i = Number(b.dataset.h); h[i] = h[i] === "neg" ? "bla" : "neg"; ponerSabores(h); pinta(); };
+    $("#addcaja").onclick = () => { const ed = st.editIx >= 0, f = fotoPedido(); if (guardarCaja() < 0) return; dibujarCajas(); barra(); latir(); avisar(ed ? "Cambios guardados" : "Caja agregada a tu pedido", deshacerA(f)); };
+    $("#agranel").onclick = cajaAGranel;
+    const x = $("#cancedit"); if (x) x.onclick = () => { soltarCaja(); dibujarCajas(); barra(); };
+  }
+  pintarCaja();
+}
+function pintarCaja() {
+  const v = $("#vista"), a = st.arma; if (!v || !a) return;
+  const el = $("#navidad"), c = cajasCat().find((p) => p.navidad === a.tam), n = a.neg + a.bla, falta = a.tam - n, edita = st.editIx >= 0, [cols] = formaCaja(a.tam), [mn, mb] = mitades(a.tam);
+  const nueva = v.dataset.tam !== String(a.tam);
+  if (nueva) { v.dataset.tam = a.tam; v.innerHTML = cajaHtml(a.tam, a.h); }
+  v.querySelectorAll("[data-h]").forEach((b, i) => { const t = a.h[i], clase = claseHueco(t, i, cols); if (b.dataset.v === t && !nueva) return;
+    b.dataset.v = t; b.className = clase; if (!nueva && t) { void b.offsetWidth; b.classList.add("pone"); }
+    b.setAttribute("aria-label", `Espacio ${i + 1}: ${t === "neg" ? "negro. Cambiar a blanco" : t === "bla" ? "blanco. Cambiar a negro" : "vacío. Poner un negro"}`); });
+  el.querySelectorAll("[data-t]").forEach((b) => { const si = Number(b.dataset.t) === a.tam; b.classList.toggle("sel", si); b.setAttribute("aria-pressed", si); });
+  const at = { neg: a.neg === a.tam, bla: a.bla === a.tam, mix: a.neg === mn && a.bla === mb };
+  el.querySelectorAll("[data-a]").forEach((b) => { b.classList.toggle("sel", at[b.dataset.a]); b.setAttribute("aria-pressed", at[b.dataset.a]); });
+  ["neg", "bla"].forEach((k) => { $("#s" + k).textContent = a[k]; el.querySelector(`[data-s="${k}"][data-d="-1"]`).disabled = a[k] <= 0; el.querySelector(`[data-s="${k}"][data-d="1"]`).disabled = a[k] >= a.tam; });
+  const e = $("#est"), txt = falta ? `${falta === 1 ? "Falta 1 alfajor" : `Faltan ${falta} alfajores`} para completar la caja` : a.tocada ? "Caja completa ✓" : "Toca un alfajor para cambiarle el sabor";
+  if (e.textContent !== txt) e.textContent = txt; e.className = "est " + (falta ? "falta" : a.tocada ? "bien" : "");
+  $("#atajos").hidden = falta > 0 && n > 0; $("#completar").hidden = !(falta > 0 && n > 0);
+  const igual = st.cajas.some((k) => k.cajaId === c.id && k.neg === a.neg && k.bla === a.bla), b = $("#addcaja");
+  b.disabled = falta > 0; b.textContent = falta ? (falta === 1 ? "Falta 1 alfajor" : `Faltan ${falta} alfajores`) : `${edita ? "Guardar cambios" : igual ? "Agregar otra igual" : "Agregar caja"} · ${peso(c.precio)}`;
+  b.classList.toggle("otra", igual && !edita && !falta);   // con el pedido listo, lo principal es continuar
+  const g = $("#agranel"); g.hidden = !(falta > 0 && n > 0 && !edita); g.textContent = `Mejor llevar ${n === 1 ? "este" : "estos " + n} a granel`;
 }
 function latir() { const t = $("#tot"); t.classList.remove("late"); void t.offsetWidth; t.classList.add("late"); }
 
@@ -391,7 +400,7 @@ function dibujarPaso1() {
     : (alfajores()[0] || {}).antes ? `<div class="banda">🔥 <b>Cyber -${pctDesc(alfajores()[0])}%</b>: alfajor a ${peso(unidad)} <s style="opacity:.7">${peso(alfajores()[0].antes)}</s>${alfajores()[0].hasta ? ` hasta el <b>${fechaLarga(alfajores()[0].hasta)}</b>` : ""}</div>`
     : ""}
   ${hayCajas ? `<div class="seg" role="tablist">
-    <button data-v="cajas" class="${vista === "cajas" ? "sel" : ""}" role="tab">🎁 ${enNavidad() ? "Cajas de Navidad" : "Cajas de alfajores"}<small>${st.cajas.length ? st.cajas.length + " en tu pedido" : "desde " + precioTxt(cajasCat().reduce((a, p) => (!a || p.precio < a.precio ? p : a), null) || {})}</small></button>
+    <button data-v="cajas" class="${vista === "cajas" ? "sel" : ""}" role="tab">${enNavidad() ? "🎄 Cajas de Navidad" : "Cajas de alfajores"}<small>${st.cajas.length ? st.cajas.length + " en tu pedido" : "desde " + precioTxt(cajasCat().reduce((a, p) => (!a || p.precio < a.precio ? p : a), null) || {})}</small></button>
     <button data-v="granel" class="${vista === "granel" ? "sel" : ""}" role="tab">Alfajores a granel<small>${nSueltos ? nSueltos + " en tu pedido" : precioTxt(alfajores()[0] || {}) + " c/u"}</small></button>
   </div>` : ""}
   ${vista === "cajas" ? `<div class="card nav" id="navidad" style="margin-top:12px;scroll-margin-top:12px"></div>` : `
@@ -816,9 +825,10 @@ function dibujarPaso3(ped, pago) {
 // "Tu pedido": siempre visible en el paso 1, con todo lo que lleva y cómo quitarlo.
 function nombreCorto(n) { return /negro/i.test(n) ? "Negro" : /blanco/i.test(n) ? "Blanco" : sabor(n); }
 function sabTxt(k) { return [k.neg ? k.neg + " negro" + (k.neg > 1 ? "s" : "") : "", k.bla ? k.bla + " blanco" + (k.bla > 1 ? "s" : "") : ""].filter(Boolean).join(" y "); }
-function redibujar() {   // vuelve a dibujar el paso 1 sin perder el botón que se estaba usando (teclado y lectores de pantalla)
-  const f = document.activeElement && document.activeElement.getAttribute("data-f"); dibujarPaso1(); barra();
-  const b = f && document.querySelector(`#carrito [data-f="${CSS.escape(f)}"]`); if (b) b.focus({ preventScroll: true });
+function redibujar() {   // el pedido cambió desde el carrito: actualiza lo que se ve sin rehacer la página
+  if ($("#navidad")) dibujarCajas();
+  alfajores().forEach((p) => { const n = $("#n" + p.id); if (n) n.textContent = st.cant[p.id] || 0; });
+  barra();
 }
 function quitarCaja(i) {
   const k = st.cajas.splice(i, 1)[0];
@@ -839,37 +849,40 @@ function sumarCajaIgual(i) {
   if (st.cajas.length >= 50) { avisar("Para pedidos de más de 50 cajas, escríbenos por WhatsApp."); return; }
   st.cajas.splice(i + 1, 0, { ...k }); if (st.editIx > i) st.editIx++;
   st.cant[k.cajaId] = (st.cant[k.cajaId] || 0) + 1;
-  redibujar(); latir();
-  avisar(`Ahora llevas ${indicesCaja(claveCaja(k)).length} cajas iguales de ${k.tam}`, ["Otra más", () => sumarCajaIgual(i)]);
+  st.ultima = claveCaja(k); redibujar(); latir();
+  avisar(`Ya llevas ${indicesCaja(claveCaja(k)).length} cajas iguales de ${k.tam}`, ["Otra más", () => sumarCajaIgual(i)]);
 }
 function dibujarCarrito() {
   const el = $("#carrito"); if (!el) return;
-  const foco = el.contains(document.activeElement) ? document.activeElement.getAttribute("data-f") : null;
-  const sueltos = alfajores().filter((p) => (st.cant[p.id] || 0) > 0);
-  if (!st.cajas.length && !sueltos.length) { el.hidden = true; el.innerHTML = ""; return; }
-  el.hidden = false;
-  const foto = () => ({ cant: { ...st.cant }, cajas: st.cajas.map((k) => ({ ...k })) });
-  const deshacer = (f) => ["Deshacer", () => { st.cant = f.cant; st.cajas = f.cajas; soltarCaja(); dibujarPaso1(); barra(); }];
-  const [t, u] = totales();
-  el.innerHTML = `<div class="fila" style="margin-bottom:4px"><h2 class="tit" style="margin:0">Tu pedido</h2><button class="lk" id="vaciar" data-f="vaciar">Vaciar</button></div>` +
+  const sueltos = alfajores().filter((p) => (st.cant[p.id] || 0) > 0), [t, u] = totales();
+  el.hidden = !st.cajas.length && !sueltos.length;
+  const html = el.hidden ? "" : `<div class="fila" style="margin-bottom:4px"><h2 class="tit" style="margin:0">Tu pedido</h2><button class="lk" id="vaciar" data-f="vaciar">Vaciar</button></div>` +
     gruposCajas().map((g) => { const nom = `caja de ${g.k.tam}, ${sabTxt(g.k)}`, ed = st.editIx >= 0 && st.cajas[st.editIx] && claveCaja(st.cajas[st.editIx]) === g.clave;
-      return `<div class="it${ed ? " ed" : ""}"><div class="itf">${cajaSvg(g.k.tam, g.k.neg, g.k.bla)}</div><div style="min-width:0;flex:1"><div class="fila" style="align-items:flex-start"><div style="font-weight:600">${g.n} × Caja de ${g.k.tam}</div><b>${peso(precioCajaId(g.k.cajaId) * g.n)}</b></div>
-        <div class="mut sm">${sabTxt(g.k)}${g.n > 1 ? " · " + peso(precioCajaId(g.k.cajaId)) + " c/u" : ""}</div>
-        <div class="acc"><button class="dup" data-dup="${g.clave}" data-f="d${g.clave}" aria-label="Duplicar ${nom}">Duplicar</button><button data-ed="${g.clave}" data-f="e${g.clave}" aria-label="Editar ${nom}">${ed ? "Editando" : "Editar"}</button><button data-el="${g.clave}" data-f="x${g.clave}" aria-label="${g.n > 1 ? "Quitar una" : "Eliminar"} ${nom}">${g.n > 1 ? "Quitar una" : "Eliminar"}</button></div></div></div>`; }).join("") +
-    sueltos.map((p) => { const k = /negro/i.test(p.nombre) ? "neg" : "bla";
-      return `<div class="it"><div class="itf">${alfIcono(k, 50)}</div><div style="min-width:0;flex:1"><div class="fila" style="align-items:flex-start"><div style="font-weight:600">${st.cant[p.id]} × ${esc(nombreCorto(p.nombre))} a granel</div><b>${peso(st.cant[p.id] * p.precio)}</b></div><div class="mut sm">${peso(p.precio)} c/u</div>
-        <div class="acc"><button data-eg="${p.id}">Editar</button><button data-qg="${p.id}">Eliminar</button></div></div></div>`; }).join("") +
+      return `<div class="it${ed ? " ed" : ""}" data-g="${g.clave}"><div class="itf">${cajaHtml(g.k.tam, llenar(g.k.tam, g.k.neg, g.k.bla), true)}</div><div class="itt"><div class="fila" style="align-items:flex-start"><div style="font-weight:600">${g.n > 1 ? g.n + " cajas" : "Caja"} de ${g.k.tam}</div><b>${peso(precioCajaId(g.k.cajaId) * g.n)}</b></div>
+        <div class="mut sm">${sabTxt(g.k)}${g.n > 1 ? ` <span style="white-space:nowrap">· ${peso(precioCajaId(g.k.cajaId))} c/u</span>` : ""}</div>
+        <div class="acc"><button class="dup" data-dup="${g.clave}" data-f="d${g.clave}" aria-label="Duplicar ${nom}"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="2"/><path d="M10.5 3.5v-.3A1.7 1.7 0 0 0 8.8 1.5H3.2A1.7 1.7 0 0 0 1.5 3.2v5.6a1.7 1.7 0 0 0 1.7 1.7h.3"/></svg>Duplicar</button><button data-ed="${g.clave}" data-f="e${g.clave}" aria-label="Editar ${nom}">${ed ? "Editando" : "Editar"}</button><button data-el="${g.clave}" data-f="x${g.clave}" aria-label="${g.n > 1 ? "Quitar una" : "Eliminar"} ${nom}">${g.n > 1 ? "Quitar 1" : "Eliminar"}</button></div></div></div>`; }).join("") +
+    sueltos.map((p) => { const k = /negro/i.test(p.nombre) ? "neg" : "bla", nom = nombreCorto(p.nombre).toLowerCase() + (st.cant[p.id] > 1 && /negro|blanco/i.test(p.nombre) ? "s" : "");
+      return `<div class="it"><div class="itf">${alfIcono(k, 56)}</div><div class="itt"><div class="fila" style="align-items:flex-start"><div style="font-weight:600">${st.cant[p.id]} ${esc(nom)} a granel</div><b>${peso(st.cant[p.id] * p.precio)}</b></div><div class="mut sm">${peso(p.precio)} c/u</div>
+        <div class="acc"><button data-eg="${p.id}" data-f="eg${p.id}" aria-label="Editar ${esc(nom)} a granel">Editar</button><button data-qg="${p.id}" data-f="xg${p.id}" aria-label="Eliminar ${esc(nom)} a granel">Eliminar</button></div></div></div>`; }).join("") +
     `<div class="fila" style="border-top:1px solid var(--bor);padding-top:10px"><span class="mut sm">${u} alfajor${u !== 1 ? "es" : ""} en total</span><b>${peso(t)}</b></div>`;
-  el.querySelectorAll("[data-dup]").forEach((b) => b.onclick = () => { const ix = indicesCaja(b.dataset.dup); if (ix.length) sumarCajaIgual(ix[ix.length - 1]); });
-  el.querySelectorAll("[data-ed]").forEach((b) => b.onclick = () => { const ix = indicesCaja(b.dataset.ed); if (!ix.length) return; const i = ix[ix.length - 1], k = st.cajas[i];
+  if (el._html === html) { st.ultima = ""; return; }   // sin cambios: no se toca (evita parpadeos)
+  const foco = el.contains(document.activeElement) ? document.activeElement.getAttribute("data-f") : null;
+  el._html = html; el.innerHTML = html; if (el.hidden) return;
+  if (st.ultima) { const f = el.querySelector(`[data-g="${CSS.escape(st.ultima)}"]`); if (f) f.classList.add("nuevo"); st.ultima = ""; }
+  const uno = (b, a) => { const ix = indicesCaja(b.dataset[a]); return ix.length ? ix[ix.length - 1] : -1; };
+  el.querySelectorAll("[data-dup]").forEach((b) => b.onclick = () => { const i = uno(b, "dup"); if (i >= 0) sumarCajaIgual(i); });
+  el.querySelectorAll("[data-ed]").forEach((b) => b.onclick = () => { const i = uno(b, "ed"); if (i < 0) return; const k = st.cajas[i];
     if (!cajasCat().some((p) => p.navidad === k.tam)) { avisar("Ese tamaño ya no está disponible. Puedes eliminarla y elegir otra."); return; }
-    st.vista = "cajas"; st.arma = { tam: k.tam, neg: k.neg, bla: k.bla }; st.editIx = i; st.dibujo = null; dibujarPaso1(); barra(); $("#navidad").scrollIntoView({ behavior: "smooth", block: "start" }); });
-  el.querySelectorAll("[data-el]").forEach((b) => b.onclick = () => { const ix = indicesCaja(b.dataset.el); if (!ix.length) return; const f = foto(); quitarCaja(ix[ix.length - 1]); avisar("Caja eliminada", deshacer(f)); });
-  el.querySelectorAll("[data-eg]").forEach((b) => b.onclick = () => { st.vista = "granel"; dibujarPaso1(); barra(); const x = $("#n" + b.dataset.eg); if (x) x.scrollIntoView({ behavior: "smooth", block: "center" }); });
-  el.querySelectorAll("[data-qg]").forEach((b) => b.onclick = () => { const id = Number(b.dataset.qg) || b.dataset.qg, f = foto(); st.cant[id] = 0; dibujarPaso1(); barra(); avisar("Eliminado del pedido", deshacer(f)); });
-  $("#vaciar").onclick = () => { const f = foto(); st.cant = {}; st.cajas = []; st.fecha = ""; soltarCaja(); dibujarPaso1(); barra(); avisar("Pedido vacío", deshacer(f)); };
+    $("#aviso").style.display = "none"; st.arma = nuevaArma(k.tam, k.neg, k.bla); st.editIx = i;
+    if (st.vista === "granel") { st.vista = "cajas"; dibujarPaso1(); } else dibujarCajas();
+    barra(); $("#navidad").scrollIntoView({ behavior: suave(), block: "start" }); });
+  el.querySelectorAll("[data-el]").forEach((b) => b.onclick = () => { const i = uno(b, "el"); if (i < 0) return; const f = fotoPedido(); quitarCaja(i); avisar("Caja eliminada", deshacerA(f)); });
+  el.querySelectorAll("[data-eg]").forEach((b) => b.onclick = () => { if (st.vista !== "granel") { st.vista = "granel"; dibujarPaso1(); barra(); } const x = $("#n" + b.dataset.eg); if (x) x.scrollIntoView({ behavior: suave(), block: "center" }); });
+  el.querySelectorAll("[data-qg]").forEach((b) => b.onclick = () => { const id = Number(b.dataset.qg) || b.dataset.qg, f = fotoPedido(); st.cant[id] = 0; redibujar(); avisar("Eliminado del pedido", deshacerA(f)); });
+  $("#vaciar").onclick = () => { const f = fotoPedido(); st.cant = {}; st.cajas = []; st.fecha = ""; soltarCaja(); redibujar(); avisar("Pedido vacío", deshacerA(f)); };
   if (foco) { const b = el.querySelector(`[data-f="${CSS.escape(foco)}"]`); if (b) b.focus({ preventScroll: true }); }
 }
+const suave = () => (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth");
 function barra() {
   const [t0, u0] = totales(), pen = cajaPendiente();
   const t = t0 + (pen ? pen.precio : 0), u = u0 + (pen ? pen.unid : 0);   // incluye la caja que está en pantalla y aún no se agrega
@@ -878,9 +891,9 @@ function barra() {
   $("#unid").textContent = `${u} alfajor${u !== 1 ? "es" : ""}` + (st.paso === 2 && st.entrega === "despacho" ? (e ? " + envío" : "") : "");
   if (st.paso === 1) $("#unid").textContent = !u && !pen ? "Tu pedido está vacío" : !pen ? `${u} alfajor${u !== 1 ? "es" : ""}` + (window.innerWidth > 380 ? " · Ver pedido" : "")
     : pen.falta ? `Caja de ${pen.a.tam}: ${pen.falta === 1 ? "falta" : "faltan"} ${pen.falta}` : pen.edita ? `${u} alfajores · sin guardar` : u0 ? `${u0} + caja de ${pen.a.tam}` : `Caja de ${pen.a.tam} lista`;
-  const sg = $('.seg [data-v="granel"] small'), ns = st.paso === 1 && st.cat ? alfajores().reduce((x, p) => x + (st.cant[p.id] || 0), 0) : 0;
-  if (sg) sg.textContent = ns ? ns + " en tu pedido" : "";
-  if (sg && !ns) sg.innerHTML = precioTxt(alfajores()[0] || {}) + " c/u";
+  const sg = (v) => $(`.seg [data-v="${v}"] small`), ns = st.paso === 1 && st.cat ? alfajores().reduce((x, p) => x + (st.cant[p.id] || 0), 0) : 0;
+  if (sg("granel")) { sg("granel").innerHTML = ns ? ns + " en tu pedido" : precioTxt(alfajores()[0] || {}) + " c/u";
+    sg("cajas").innerHTML = st.cajas.length ? st.cajas.length + " en tu pedido" : "desde " + precioTxt(cajasCat().reduce((a, p) => (!a || p.precio < a.precio ? p : a), null) || {}); }
   $("#barra").hidden = st.paso >= NOMBRES.length;
   $("#sig").hidden = st.paso === 3;   // en el pago la barra solo lleva el total y "← Volver a Envío"
   if (st.paso === 3 && st.ped) { $("#tot").textContent = peso(st.ped.total); $("#unid").textContent = "Total a pagar"; }
@@ -1063,8 +1076,7 @@ async function enviar() {
 $("#atras").onclick = () => { if (st.paso === 3) cambiarPedido(); else irA(1); };
 function faltaGranel() { const min = st.cat.minimo_granel || 4, n = alfajores().reduce((a, p) => a + (st.cant[p.id] || 0), 0);
   return !st.cajas.length && n > 0 && n < min ? min - n : 0; }
-$("#tot").style.cursor = "pointer";
-$("#tot").onclick = () => { if (st.paso !== 1) return; const c = $("#carrito"); if (c && !c.hidden) c.scrollIntoView({ behavior: "smooth", block: "center" }); };
+$("#resumen").onclick = () => { if (st.paso !== 1) return; const c = $("#carrito"); if (c && !c.hidden) c.scrollIntoView({ behavior: suave(), block: "start" }); };
 $("#sig").onclick = () => {
   if (st.paso !== 1) { enviar(); return; }
   const pen = cajaPendiente();
@@ -1072,7 +1084,7 @@ $("#sig").onclick = () => {
   else if (pen) {
     const a = pen.a, seguir = () => { if (guardarCaja() >= 0) irA(2); };
     preguntar(`${pen.falta === 1 ? "Falta 1 alfajor" : `Faltan ${pen.falta} alfajores`} en tu caja de ${a.tam}`, `Llevas ${sabTxt(a) || "la caja vacía"}. ¿Cómo la completamos?`,
-      [["Completar con negro y continuar", "g", () => { a.neg += pen.falta; seguir(); }], ["Completar con blanco y continuar", "g", () => { a.bla += pen.falta; seguir(); }],
+      [["Completar con negro y continuar", "g", () => { ponerSabores(a.h.map((x) => x || "neg")); seguir(); }], ["Completar con blanco y continuar", "g", () => { ponerSabores(a.h.map((x) => x || "bla")); seguir(); }],
        ...(pen.edita ? [["Dejar la caja como estaba", "sec", () => { soltarCaja(); dibujarPaso1(); barra(); }]]
          : [[`Llevar ${pen.n === 1 ? "este alfajor" : `estos ${pen.n}`} a granel`, "sec", cajaAGranel], ...(totales()[1] > 0 ? [["Continuar sin esa caja", "sec", () => { soltarCaja(); irA(2); }]] : [])])]);
     return;
