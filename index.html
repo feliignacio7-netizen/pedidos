@@ -152,9 +152,12 @@ function leerSesion() { try { return JSON.parse(sessionStorage.getItem("av_sesio
 
 function avisar(t) { const a = $("#aviso"); a.textContent = t; a.style.display = "block"; clearTimeout(avisar.t); avisar.t = setTimeout(() => a.style.display = "none", Math.min(7000, 2500 + String(t).length * 45)); }
 function sabor(n) { return String(n).trim().toLowerCase().replace(/^alfajor(es)?\s+(de\s+)?/, ""); }
+// Cajas que el cliente arma eligiendo sabores: las normales ("Caja de alfajores N") y las de campaña ("Caja de Navidad N").
+const ES_CAJA = /^caja de (navidad|alfajores)/i, ES_NAVIDAD = /^caja de navidad/i;
 function frase(ls) {
-  const cj = ls.filter((l) => /^caja de navidad/i.test(l.nombre)); ls = ls.filter((l) => !/^caja de navidad/i.test(l.nombre));
-  const extra = cj.map((l) => `${l.cantidad} caja${l.cantidad !== 1 ? "s" : ""} de Navidad`);
+  const cj = ls.filter((l) => ES_CAJA.test(l.nombre)); ls = ls.filter((l) => !ES_CAJA.test(l.nombre));
+  const nCajas = cj.reduce((a, l) => a + l.cantidad, 0), nav = cj.length && cj.every((l) => ES_NAVIDAD.test(l.nombre));
+  const extra = nCajas ? [`${nCajas} caja${nCajas !== 1 ? "s" : ""} de ${nav ? "Navidad" : "alfajores"}`] : [];
   if (!ls.length) return extra.join(" y ");
   const p0 = frase0(ls);
   return extra.length ? p0 + " (" + extra.join(" y ") + " incluidas)" : p0;
@@ -201,7 +204,10 @@ function envioActual() {   // misma regla que el servidor
 }
 function totales() { let t = 0, u = 0; st.cat.productos.forEach((p) => { t += (st.cant[p.id] || 0) * p.precio; u += (st.cant[p.id] || 0) * (p.navidad || 1); }); return [t, u]; }
 const alfajores = () => st.cat.productos.filter((p) => !p.navidad);
-const cajasCat = () => st.cat.productos.filter((p) => p.navidad);
+const todasCajas = () => st.cat.productos.filter((p) => p.navidad);   // "navidad" = cuántos alfajores lleva la caja (de cualquier tipo)
+// Las que se ofrecen hoy: en campaña (con días de entrega disponibles) las de Navidad; el resto del año, las normales.
+const enNavidad = () => { const a = (st.cat || {}).agenda; return !!(a && a.activo && (a.dias || []).length) && todasCajas().some((p) => ES_NAVIDAD.test(p.nombre)); };
+const cajasCat = () => todasCajas().filter((p) => ES_NAVIDAD.test(p.nombre) === enNavidad());
 const negroId = () => (alfajores().find((p) => /negro/i.test(p.nombre)) || {}).id;
 const blancoId = () => (alfajores().find((p) => /blanco/i.test(p.nombre)) || {}).id;
 function piso(id) { return 0; }
@@ -231,7 +237,7 @@ function dibujarCajas() {
       <button class="btn cp" id="addcaja" ${falta !== 0 ? "disabled" : ""}>Agregar caja · ${peso(c.precio)}</button>`;
   }
   const lista = st.cajas.map((k, i) => `<div class="cajita"><div class="sm">🎁 Caja de ${k.tam} · ${peso((cj.find((p) => p.id === k.cajaId) || {}).precio || 0)}: ${k.neg ? k.neg + " negro" + (k.neg > 1 ? "s" : "") : ""}${k.neg && k.bla ? " y " : ""}${k.bla ? k.bla + " blanco" + (k.bla > 1 ? "s" : "") : ""}</div><button class="q" data-q="${i}">Quitar</button></div>`).join("");
-  el.innerHTML = `<h2 class="tit">🎄 Caja de Navidad personalizable</h2><div class="mut sm">Elige el tamaño y tus sabores. Va con cinta y etiqueta navideña para escribir a quién va dirigida.</div>${tams}${cuerpo}`;
+  el.innerHTML = `${enNavidad() ? `<h2 class="tit">🎄 Caja de Navidad personalizable</h2><div class="mut sm">Elige el tamaño y tus sabores. Va con cinta y etiqueta navideña para escribir a quién va dirigida.</div>` : `<h2 class="tit">🎁 Caja de alfajores personalizable</h2><div class="mut sm">Elige el tamaño y tus sabores.</div>`}${tams}${cuerpo}`;
   el.querySelectorAll(".tam button").forEach((b) => b.onclick = () => { const t = Number(b.dataset.t); st.arma = st.arma && st.arma.tam === t ? null : { tam: t, neg: 0, bla: 0 }; dibujarCajas(); barra(); });
   el.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => { const t = st.arma.tam, a = b.dataset.a;
     st.arma.neg = a === "neg" ? t : a === "bla" ? 0 : Math.ceil(t / 2); st.arma.bla = t - st.arma.neg; dibujarCajas(); barra(); });
@@ -267,7 +273,7 @@ function bannerPendiente() {
 }
 
 function dibujarPaso1() {
-  const c = st.cat, hayCajas = cajasCat().length > 0 && negroId() && blancoId() && !campanaCerrada();
+  const c = st.cat, hayCajas = cajasCat().length > 0 && negroId() && blancoId();
   if (!st.vista) st.vista = hayCajas ? "cajas" : "granel";
   const vista = hayCajas ? st.vista : "granel";
   const nSueltos = alfajores().reduce((a, p) => a + (st.cant[p.id] || 0), 0);
@@ -278,7 +284,7 @@ function dibujarPaso1() {
     : (alfajores()[0] || {}).antes ? `<div class="banda">🔥 <b>Cyber -${pctDesc(alfajores()[0])}%</b>: alfajor a ${peso(unidad)} <s style="opacity:.7">${peso(alfajores()[0].antes)}</s>${alfajores()[0].hasta ? ` hasta el <b>${fechaLarga(alfajores()[0].hasta)}</b>` : ""}</div>`
     : ""}
   ${hayCajas ? `<div class="seg" role="tablist">
-    <button data-v="cajas" class="${vista === "cajas" ? "sel" : ""}" role="tab">🎁 Cajas de Navidad<small>${st.cajas.length ? st.cajas.length + " en tu pedido" : "desde " + precioTxt(cajasCat().reduce((a, p) => (!a || p.precio < a.precio ? p : a), null) || {})}</small></button>
+    <button data-v="cajas" class="${vista === "cajas" ? "sel" : ""}" role="tab">🎁 ${enNavidad() ? "Cajas de Navidad" : "Cajas de alfajores"}<small>${st.cajas.length ? st.cajas.length + " en tu pedido" : "desde " + precioTxt(cajasCat().reduce((a, p) => (!a || p.precio < a.precio ? p : a), null) || {})}</small></button>
     <button data-v="granel" class="${vista === "granel" ? "sel" : ""}" role="tab">Alfajores a granel<small>${nSueltos ? nSueltos + " en tu pedido" : precioTxt(alfajores()[0] || {}) + " c/u"}</small></button>
   </div>` : ""}
   <div class="card" id="carrito" style="margin-top:12px" hidden></div>
@@ -350,17 +356,15 @@ const FERIADOS = ["2026-12-08", "2026-12-25", "2027-01-01"];   // mismos que en 
 function esHabil(f) { const d = fechaObj(f).getDay(); return d !== 0 && d !== 6 && !FERIADOS.includes(f); }
 function sumarHabiles(f, n) { let x = f; while (n > 0) { x = sumarDiasLocal(x, 1); if (esHabil(x)) n--; } return x; }
 function sumarDiasLocal(f, n) { const d = fechaObj(f); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
-// La campaña de Navidad terminó si hay agenda pero ya no quedan días: entonces no se ofrecen las cajas.
-function campanaCerrada() { const a = st.cat && st.cat.agenda; return !!(a && a.activo && !(a.dias || []).length); }
-function agendaActiva() { return !!(st.cat.agenda && st.cat.agenda.activo) && st.cajas.length > 0; }   // el día de entrega es solo para las Cajas de Navidad
+function agendaActiva() { return !!(st.cat.agenda && st.cat.agenda.activo) && st.cajas.some((k) => ES_NAVIDAD.test((todasCajas().find((p) => p.id === k.cajaId) || {}).nombre)); }   // el día de entrega es solo para las Cajas de Navidad
 function diasPosibles() { const u = totales()[1]; return ((st.cat.agenda || {}).dias || []).filter((x) => x.libre >= u); }
 
 function listaComunas(c) { c = c || []; return c.length > 1 ? c.slice(0, -1).join(", ") + " y " + c[c.length - 1] : (c[0] || ""); }
 function resumenPaso2() {   // resumen del pedido como en un carrito: subtotal, envío y total
   const el = $("#resumen"); if (!el) return;
   const [t] = totales(), e = envioActual(), modo = modoEntrega(), desp = modo === "despacho";
-  el.innerHTML = lineasActuales().filter((l) => !/^caja de navidad/i.test(l.nombre)).map((l) => `<div class="fila sm"><span>${l.cantidad} × ${esc(nombreCorto(l.nombre))}</span><span>${peso(l.cantidad * l.precio)}</span></div>`).join("") +
-    st.cajas.map((k) => `<div class="fila sm"><span>🎁 Caja de Navidad de ${k.tam} (${k.neg ? k.neg + " negro" + (k.neg > 1 ? "s" : "") : ""}${k.neg && k.bla ? " y " : ""}${k.bla ? k.bla + " blanco" + (k.bla > 1 ? "s" : "") : ""})</span><span>${peso((cajasCat().find((p) => p.id === k.cajaId) || {}).precio || 0)}</span></div>`).join("") +
+  el.innerHTML = lineasActuales().filter((l) => !ES_CAJA.test(l.nombre)).map((l) => `<div class="fila sm"><span>${l.cantidad} × ${esc(nombreCorto(l.nombre))}</span><span>${peso(l.cantidad * l.precio)}</span></div>`).join("") +
+    st.cajas.map((k) => `<div class="fila sm"><span>🎁 Caja de ${k.tam} (${k.neg ? k.neg + " negro" + (k.neg > 1 ? "s" : "") : ""}${k.neg && k.bla ? " y " : ""}${k.bla ? k.bla + " blanco" + (k.bla > 1 ? "s" : "") : ""})</span><span>${peso((todasCajas().find((p) => p.id === k.cajaId) || {}).precio || 0)}</span></div>`).join("") +
     `<hr><div class="fila sm"><span class="mut">Subtotal</span><span>${peso(t)}</span></div>
      <div class="fila sm"><span class="mut">${desp ? "Entrega a domicilio" : modo === "retiro" ? (st.codigo ? "Retiro o punto a coordinar" : "Retiro en punto de entrega") : "Entrega"}</span><span>${!desp ? (esOtra() && !modo ? "elige cómo" : "Gratis") : e ? peso(e) : "Gratis"}</span></div>
      <hr><div class="fila"><span style="font-weight:600;font-size:16px">Total</span><span style="font-weight:700;font-size:20px">${peso(t + (e || 0))}</span></div>`;
@@ -525,7 +529,7 @@ function pantallaFinal(ped, como) {
   const bajada = como === "pagado" ? "Tu pedido quedó confirmado. No tienes que hacer nada más." : "Lo revisamos y te confirmamos por WhatsApp. No tienes que hacer nada más.";
   const desp = ped && ped.entrega === "despacho";
   const resumen = ped ? `<div class="card" style="margin-top:12px"><div style="font-weight:600;font-size:16px;margin-bottom:6px">Tu pedido${ped.codigo ? " #" + esc(ped.codigo) : ""}</div>
-    ${(ped.lineas || []).map((l) => `<div class="fila sm"><span>${/^caja de navidad/i.test(l.nombre) ? "🎁 " + esc(l.nombre) : l.cantidad + " × " + esc(nombreCorto(l.nombre))}</span><span>${peso(l.cantidad * l.precio)}</span></div>`).join("")}
+    ${(ped.lineas || []).map((l) => `<div class="fila sm"><span>${ES_CAJA.test(l.nombre) ? "🎁 " + esc(l.nombre) : l.cantidad + " × " + esc(nombreCorto(l.nombre))}</span><span>${peso(l.cantidad * l.precio)}</span></div>`).join("")}
     ${ped.fecha_entrega ? `<div class="fila sm"><span>📅 Entrega</span><span><b>${fechaLarga(ped.fecha_entrega)}</b></span></div>` : ""}
     <div class="fila sm"><span>${lugarPedido(ped)}</span></div>
     <hr><div class="fila"><span style="font-weight:600">Total</span><span style="font-weight:700">${peso(ped.total)}</span></div></div>` : "";
@@ -555,7 +559,7 @@ function cargarDesdePedido(ped) {
   if (m) m[1].split(";").forEach((t) => { const x = /(\d+)=(\d+):(\d+),(\d+):(\d+)/.exec(t); if (!x || !cat[x[1]]) return;
     const sab = {}; sab[x[2]] = Number(x[3]); sab[x[4]] = Number(x[5]);
     st.cajas.push({ tam: cat[x[1]].navidad, neg: sab[negroId()] || 0, bla: sab[blancoId()] || 0, cajaId: Number(x[1]) }); });
-  cajasCat().forEach((c) => { const n = st.cant[c.id] || 0, hay = st.cajas.filter((k) => k.cajaId === c.id).length;   // cajas sin detalle de sabores
+  todasCajas().forEach((c) => { const n = st.cant[c.id] || 0, hay = st.cajas.filter((k) => k.cajaId === c.id).length;   // cajas sin detalle de sabores
     for (let i = hay; i < n; i++) st.cajas.push({ tam: c.navidad, neg: Math.ceil(c.navidad / 2), bla: Math.floor(c.navidad / 2), cajaId: c.id }); });
   st.nombre = st.nombre || ped.nombre || ""; st.correo = st.correo || ped.correo || "";
   if (!st.tel && ped.telefono) st.tel = String(ped.telefono).replace(/^569/, "").slice(-8);
@@ -619,9 +623,9 @@ function dibujarPaso3(ped, pago) {
         <div style="margin-top:8px">¿Prefieres tarjeta? <a href="#" id="otravezmp" style="color:var(--pri-t);font-weight:600">Intentar otra vez con Mercado Pago</a></div>
         ${st.avisoMp === "rejected" ? "" : `<div style="margin-top:4px">¿Alcanzaste a pagar? <a href="#" id="revisarmp" style="color:var(--pri-t);font-weight:600">Revisar mi pago</a></div>`}`}</div>` : ""}
   <div class="card" style="margin-top:12px"><div style="font-weight:600;font-size:16px;margin-bottom:6px">Resumen de tu pedido</div>
-    ${ped.lineas.map((l) => /^caja de navidad/i.test(l.nombre) && st.cajas.length
+    ${ped.lineas.map((l) => ES_CAJA.test(l.nombre) && st.cajas.length
       ? st.cajas.filter((k) => k.cajaId === l.producto_id).map((k) => `<div class="fila sm"><span>🎁 Caja de ${k.tam} (${sabTxt(k)})</span><span>${peso(l.precio)}</span></div>`).join("")
-      : `<div class="fila sm"><span>${l.cantidad} × ${esc(/^caja de navidad/i.test(l.nombre) ? "🎁 " + l.nombre : nombreCorto(l.nombre))}</span><span>${peso(l.cantidad * l.precio)}</span></div>`).join("")}
+      : `<div class="fila sm"><span>${l.cantidad} × ${esc(ES_CAJA.test(l.nombre) ? "🎁 " + l.nombre : nombreCorto(l.nombre))}</span><span>${peso(l.cantidad * l.precio)}</span></div>`).join("")}
     ${ped.fecha_entrega ? `<div class="fila sm"><span>📅 Entrega</span><span><b>${fechaLarga(ped.fecha_entrega)}</b></span></div>` : ""}
     ${desp ? `<div class="fila sm"><span>🚗 Envío a ${esc(sinOtra(comuna))}</span><span>${envio ? peso(envio) : "sin costo"}</span></div>` : coordinar ? `<div class="fila sm"><span>${lugarPedido(ped)}</span><span>sin costo</span></div>` : ""}
     <hr><div class="fila"><span style="font-weight:600;font-size:16px">Total a pagar</span><span style="font-weight:700;font-size:20px">${peso(ped.total)}</span></div></div>
@@ -728,7 +732,7 @@ function dibujarCarrito() {
   const sueltos = alfajores().filter((p) => (st.cant[p.id] || 0) > 0);
   if (!st.cajas.length && !sueltos.length) { el.hidden = true; return; }
   el.hidden = false;
-  const precioCaja = (id) => (cajasCat().find((p) => p.id === id) || {}).precio || 0;
+  const precioCaja = (id) => (todasCajas().find((p) => p.id === id) || {}).precio || 0;
   el.innerHTML = `<div class="fila" style="margin-bottom:4px"><h2 class="tit" style="margin:0">🛒 Tu pedido</h2><b>${peso(totales()[0])}</b></div>` +
     `<div style="text-align:right;margin:-4px 0 4px"><a href="#" id="vaciar" class="xs" style="color:var(--mut)">Vaciar pedido</a></div>` +
     gruposCajas().map((g) => `<div class="cl"><div style="min-width:0"><div style="font-weight:500">🎁 ${g.n} × Caja de ${g.k.tam}</div><div class="mut sm">${sabTxt(g.k)} · ${peso(precioCaja(g.k.cajaId))}${g.n > 1 ? " c/u = " + peso(precioCaja(g.k.cajaId) * g.n) : ""}</div></div>

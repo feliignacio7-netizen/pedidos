@@ -142,7 +142,7 @@ function crearPedido(d) {
     const entrega = R.activo ? (d.entrega === "despacho" ? "despacho" : "retiro") : "retiro";
     // Retiro gratis en el punto de entrega de Las Condes: para todos, desde cualquier comuna y sin mínimo.
     let fechaEntrega = "";
-    const conCajas = lineas.some(l => (catalogo[l.producto_id] || {}).navidad);
+    const conCajas = lineas.some(l => /^caja de navidad/i.test(String((catalogo[l.producto_id] || {}).nombre || "")));   // solo las de Navidad piden día de campaña; las normales se piden como los sueltos
     const pedida = String(d.fecha_entrega || "").substring(0, 10);
     const enCampana = c.agenda && c.agenda.desde && pedida >= String(c.agenda.desde) && pedida <= String(c.agenda.hasta);
     if (!conCajas && pedida && !enCampana) {   // granel programado fuera de la campaña: desde 2 días después y hasta 60 días
@@ -541,7 +541,7 @@ function unidadesDe(lineas, catalogo) {
   let u = 0;
   (lineas || []).forEach(l => {
     const p = catalogo[l.producto_id] || {};
-    const m = /caja de navidad\s+(\d+)/i.exec(String(l.nombre || ""));
+    const m = /caja de (?:navidad|alfajores)\s+(\d+)/i.exec(String(l.nombre || ""));
     u += Number(l.cantidad || 0) * (Number(p.navidad) || (m ? Number(m[1]) : 1));
   });
   return u;
