@@ -140,7 +140,7 @@ function crearPedido(d) {
     // siempre puede elegir retiro o punto de encuentro a coordinar, gratis, en cualquier comuna.
     const R = c.despacho || {}, otraComuna = !!R.activo && d.otra_comuna === true;
     const entrega = R.activo ? (d.entrega === "despacho" ? "despacho" : "retiro") : "retiro";
-    // Retiro gratis en Las Condes: para otras comunas, o en tus comunas cuando el pedido no llega al mínimo de envío. Sin mínimo.
+    // Retiro gratis en el punto de entrega de Las Condes: para todos, desde cualquier comuna y sin mínimo.
     let fechaEntrega = "";
     const conCajas = lineas.some(l => (catalogo[l.producto_id] || {}).navidad);
     const pedida = String(d.fecha_entrega || "").substring(0, 10);
@@ -607,7 +607,7 @@ function cuerpoCorreo(f, I, tipo) {
   const dia = fechaBonita(f[I.fecha_entrega]);
   const otraC = /\(otra comuna\)/i.test(String(f[I.comuna]));
   const conCod = /Con código/.test(String(f[I.nota] || ""));
-  const entrega = !desp ? (conCod ? "📍 Retiro o punto de encuentro a coordinar (por WhatsApp)" : "📍 Retiro gratis en un punto a coordinar en Las Condes (por WhatsApp)")
+  const entrega = !desp ? (conCod ? "📍 Retiro o punto de encuentro a coordinar (por WhatsApp)" : "📍 Retiro gratis en nuestro punto de entrega en Las Condes (te confirmamos la dirección por WhatsApp)")
     : `🚗 Despacho a ${escH(f[I.direccion])}, ${escH(String(f[I.comuna]).replace(/\s*\(otra comuna\)/i, ""))}`;
   if (tipo === "recordatorio" && (String(f[I.mp_pago] || "") || String(f[I.anulado] || "") || tieneComprobante(ref))) return "";
   const pagar = (tipo === "recibido" || tipo === "recordatorio") && !String(f[I.mp_pago] || "") ? `<p style="text-align:center;margin:24px 0"><a href="${PAGINA}/?pagar=${encodeURIComponent(ref)}" style="background:#BC7B69;color:#2A1A12;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600">Pagar mi pedido</a></p>` : "";
